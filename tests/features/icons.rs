@@ -136,8 +136,11 @@ impl Form for SendForm {
     }
 }
 
+// The lock keeps another test from registering `bad-mark` while this one renders.
+#[allow(clippy::await_holding_lock)]
 #[laravel::test(app = with_unsafe_icon)]
 async fn a_form_using_an_unsafe_icon_from_config_fails_to_render(_app: Application) {
+    let _icons = icons();
     let request = common::request();
 
     let error = LaunchForm::make()
