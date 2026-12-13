@@ -47,7 +47,7 @@ fn printed(result: &TestCommandResult) -> String {
     format!("{}{}", result.output(), result.error_output())
 }
 
-/// The files in the application's folder, from it.
+/// The files in the application's folder, from it, with `/` between folders on every platform.
 fn files(folder: &Path) -> Vec<String> {
     let mut found = Vec::new();
     for entry in fs::read_dir(folder).unwrap().flatten() {
@@ -55,7 +55,9 @@ fn files(folder: &Path) -> Vec<String> {
         if path.is_dir() {
             found.extend(files(&path));
         } else {
-            found.push(path.strip_prefix(base_path()).unwrap().to_string_lossy().into_owned());
+            let relative = path.strip_prefix(base_path()).unwrap();
+            let parts: Vec<_> = relative.iter().map(|part| part.to_string_lossy()).collect();
+            found.push(parts.join("/"));
         }
     }
     found
