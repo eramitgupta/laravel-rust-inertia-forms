@@ -9,6 +9,4 @@ updates:
       interval: weekly
     allow:
       - dependency-name: laravel-rust
-    # Raise the requirement in Cargo.toml when the new release is outside it (0.3 -> 0.4).
-    versioning-strategy: increase-if-necessary
     labels: [dependencies]
