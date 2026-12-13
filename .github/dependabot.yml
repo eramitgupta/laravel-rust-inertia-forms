@@ -1,12 +1,14 @@
+# Weekly check for a new laravel-rust release. Only laravel-rust is updated, in one pull
+# request, and the CI workflow (fmt, clippy, tests) runs on it.
 version: 2
+
 updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
-    labels: [dependencies]
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
+    allow:
+      - dependency-name: laravel-rust
+    # Raise the requirement in Cargo.toml when the new release is outside it (0.3 -> 0.4).
+    versioning-strategy: increase-if-necessary
     labels: [dependencies]
