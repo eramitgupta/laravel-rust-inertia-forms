@@ -1,0 +1,83 @@
+{
+    "default": {
+        "schema": {
+            "component": "Separator",
+            "name": "_display_6",
+            "label": "Display 6",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 12,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "spacing": "md"
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_6": "Display 6",
+            "_display_6.*": "Display 6"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Separator",
+            "name": "_display_7",
+            "label": "Display 7",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 12,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "spacing": "lg"
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_7": "Display 7",
+            "_display_7.*": "Display 7"
+        },
+        "messages": []
+    },
+    "unknown": {
+        "schema": {
+            "component": "Separator",
+            "name": "_display_8",
+            "label": "Display 8",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 12,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "spacing": "md"
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_8": "Display 8",
+            "_display_8.*": "Display 8"
+        },
+        "messages": []
+    }
+}

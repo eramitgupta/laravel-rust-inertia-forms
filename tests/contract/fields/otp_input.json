@@ -1,0 +1,125 @@
+{
+    "default": {
+        "schema": {
+            "component": "OtpInput",
+            "name": "code",
+            "label": "Code",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "length": 6,
+            "alphanumeric": false,
+            "masked": false,
+            "groupSize": null,
+            "autoSubmit": false
+        },
+        "initialValue": "",
+        "rules": {
+            "code": [
+                "nullable",
+                "string",
+                "size:6",
+                "regex:/^[0-9]+$/"
+            ]
+        },
+        "attributes": {
+            "code": "Code",
+            "code.*": "Code"
+        },
+        "messages": {
+            "code.size": "The :attribute must be 6 characters.",
+            "code.regex": "The :attribute may only contain numbers."
+        }
+    },
+    "full": {
+        "schema": {
+            "component": "OtpInput",
+            "name": "code",
+            "label": "Code",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "length": 4,
+            "alphanumeric": true,
+            "masked": true,
+            "groupSize": 2,
+            "autoSubmit": true
+        },
+        "initialValue": "",
+        "rules": {
+            "code": [
+                "required",
+                "string",
+                "size:4",
+                "regex:/^[A-Za-z0-9]+$/"
+            ]
+        },
+        "attributes": {
+            "code": "Code",
+            "code.*": "Code"
+        },
+        "messages": {
+            "code.size": "The :attribute must be 4 characters.",
+            "code.regex": "The :attribute may only contain letters and numbers."
+        }
+    },
+    "clamped": {
+        "schema": {
+            "component": "OtpInput",
+            "name": "code",
+            "label": "Code",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "length": 12,
+            "alphanumeric": false,
+            "masked": false,
+            "groupSize": null,
+            "autoSubmit": false
+        },
+        "initialValue": "",
+        "rules": {
+            "code": [
+                "nullable",
+                "string",
+                "size:12",
+                "regex:/^[0-9]+$/"
+            ]
+        },
+        "attributes": {
+            "code": "Code",
+            "code.*": "Code"
+        },
+        "messages": {
+            "code.size": "The :attribute must be 12 characters.",
+            "code.regex": "The :attribute may only contain numbers."
+        }
+    }
+}

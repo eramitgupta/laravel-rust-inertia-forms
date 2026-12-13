@@ -1,0 +1,12 @@
+{
+    "action": null,
+    "method": "post",
+    "fieldsets": [],
+    "data": [],
+    "hasFiles": false,
+    "scrollToFirstError": false,
+    "resetOnSuccess": false,
+    "class": null,
+    "accent": null,
+    "wizard": null
+}

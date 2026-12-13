@@ -1,0 +1,130 @@
+{
+    "default": {
+        "schema": {
+            "component": "KeyValue",
+            "name": "metadata",
+            "label": "Metadata",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "keyLabel": null,
+            "valueLabel": null,
+            "keyPlaceholder": null,
+            "valuePlaceholder": null,
+            "addActionLabel": null,
+            "reorderable": true,
+            "addable": true,
+            "deletable": true,
+            "editableKeys": true,
+            "maxItems": null
+        },
+        "initialValue": [],
+        "rules": {
+            "metadata": [
+                "nullable",
+                "array"
+            ],
+            "metadata.*": [
+                "array:key,value"
+            ],
+            "metadata.*.key": [
+                "nullable",
+                "string",
+                "required_with:metadata.*.value",
+                "distinct:ignore_case",
+                "max:255"
+            ],
+            "metadata.*.value": [
+                "nullable",
+                "string"
+            ]
+        },
+        "attributes": {
+            "metadata": "Metadata",
+            "metadata.*": "Metadata",
+            "metadata.*.key": "Metadata key (row :position)",
+            "metadata.*.value": "Metadata value (row :position)"
+        },
+        "messages": {
+            "metadata.*.key.required_with": "The :attribute field is required when a value is filled in.",
+            "metadata.*.key.distinct": "The :attribute is used more than once."
+        }
+    },
+    "full": {
+        "schema": {
+            "component": "KeyValue",
+            "name": "headers",
+            "label": "Headers",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "keyLabel": "Header",
+            "valueLabel": "Content",
+            "keyPlaceholder": "X-Key",
+            "valuePlaceholder": "value",
+            "addActionLabel": "Add header",
+            "reorderable": false,
+            "addable": false,
+            "deletable": false,
+            "editableKeys": false,
+            "maxItems": 5
+        },
+        "initialValue": [
+            {
+                "key": "a",
+                "value": "b"
+            }
+        ],
+        "rules": {
+            "headers": [
+                "required",
+                "array",
+                "max:5",
+                "<closure>"
+            ],
+            "headers.*": [
+                "array:key,value"
+            ],
+            "headers.*.key": [
+                "nullable",
+                "string",
+                "required_with:headers.*.value",
+                "distinct:ignore_case",
+                "max:40"
+            ],
+            "headers.*.value": [
+                "nullable",
+                "string",
+                "max:200"
+            ]
+        },
+        "attributes": {
+            "headers": "Headers",
+            "headers.*": "Headers",
+            "headers.*.key": "Headers header (row :position)",
+            "headers.*.value": "Headers content (row :position)"
+        },
+        "messages": {
+            "headers.*.key.required_with": "The :attribute field is required when a value is filled in.",
+            "headers.*.key.distinct": "The :attribute is used more than once."
+        }
+    }
+}

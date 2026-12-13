@@ -1,0 +1,96 @@
+{
+    "default": {
+        "id": null,
+        "legend": null,
+        "description": null,
+        "icon": null,
+        "iconSvg": null,
+        "columns": 1,
+        "class": null,
+        "visibility": null,
+        "fields": [
+            {
+                "component": "TextInput",
+                "name": "a",
+                "label": "A",
+                "help": null,
+                "placeholder": null,
+                "required": false,
+                "disabled": false,
+                "readonly": false,
+                "autofocus": false,
+                "columnSpan": null,
+                "class": null,
+                "visibility": null,
+                "clearWhenHidden": false,
+                "clearable": false,
+                "emptyValue": "",
+                "type": "text",
+                "minLength": null,
+                "maxLength": null,
+                "min": null,
+                "max": null,
+                "step": null,
+                "prefix": null,
+                "suffix": null,
+                "autocomplete": null
+            }
+        ]
+    },
+    "full": {
+        "id": "shipping",
+        "legend": "Shipping",
+        "description": "Where to send it",
+        "icon": "truck",
+        "iconSvg": "<path d=\"M1 4h14v12h-14zM15 9h4l3 3v4h-7M3.5 18.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16.5 18.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>",
+        "columns": 3,
+        "class": "border",
+        "visibility": [
+            {
+                "field": "ship",
+                "operator": "truthy",
+                "value": null,
+                "negate": false
+            }
+        ],
+        "fields": [
+            {
+                "component": "TextInput",
+                "name": "city",
+                "label": "City",
+                "help": null,
+                "placeholder": null,
+                "required": false,
+                "disabled": false,
+                "readonly": false,
+                "autofocus": false,
+                "columnSpan": null,
+                "class": null,
+                "visibility": null,
+                "clearWhenHidden": false,
+                "clearable": false,
+                "emptyValue": "",
+                "type": "text",
+                "minLength": null,
+                "maxLength": null,
+                "min": null,
+                "max": null,
+                "step": null,
+                "prefix": null,
+                "suffix": null,
+                "autocomplete": null
+            }
+        ]
+    },
+    "built_in_icon": {
+        "id": null,
+        "legend": "Account",
+        "description": null,
+        "icon": "user",
+        "iconSvg": null,
+        "columns": 1,
+        "class": null,
+        "visibility": null,
+        "fields": []
+    }
+}

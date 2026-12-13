@@ -1,0 +1,69 @@
+{
+    "default": {
+        "schema": {
+            "component": "ColorPicker",
+            "name": "color",
+            "label": "Color",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "swatches": []
+        },
+        "initialValue": "",
+        "rules": {
+            "color": [
+                "nullable",
+                "regex:/^#[0-9a-fA-F]{6}$/"
+            ]
+        },
+        "attributes": {
+            "color": "Color",
+            "color.*": "Color"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "ColorPicker",
+            "name": "color",
+            "label": "Color",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "swatches": [
+                "#e11d48",
+                "#2563eb"
+            ]
+        },
+        "initialValue": "#e11d48",
+        "rules": {
+            "color": [
+                "required",
+                "regex:/^#[0-9a-fA-F]{6}$/"
+            ]
+        },
+        "attributes": {
+            "color": "Color",
+            "color.*": "Color"
+        },
+        "messages": []
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "action": "/articles",
+    "method": "post",
+    "fieldsets": [
+        {
+            "id": null,
+            "legend": null,
+            "description": null,
+            "icon": null,
+            "iconSvg": null,
+            "columns": 1,
+            "class": null,
+            "visibility": null,
+            "fields": [
+                {
+                    "component": "Combobox",
+                    "name": "author_id",
+                    "label": "Author",
+                    "help": null,
+                    "placeholder": null,
+                    "required": true,
+                    "disabled": false,
+                    "readonly": false,
+                    "autofocus": false,
+                    "columnSpan": null,
+                    "class": null,
+                    "visibility": null,
+                    "clearWhenHidden": false,
+                    "clearable": false,
+                    "emptyValue": null,
+                    "options": [
+                        {
+                            "value": 3,
+                            "label": "Morgan Vale",
+                            "description": "morgan@example.test",
+                            "disabled": false
+                        }
+                    ],
+                    "multiple": false,
+                    "searchable": true,
+                    "search": {
+                        "url": "http://localhost/_inertia-forms/search",
+                        "token": "<token>",
+                        "field": "author_id"
+                    }
+                },
+                {
+                    "component": "Combobox",
+                    "name": "reviewers",
+                    "label": "Reviewers",
+                    "help": null,
+                    "placeholder": null,
+                    "required": false,
+                    "disabled": false,
+                    "readonly": false,
+                    "autofocus": false,
+                    "columnSpan": null,
+                    "class": null,
+                    "visibility": null,
+                    "clearWhenHidden": false,
+                    "clearable": false,
+                    "emptyValue": [],
+                    "options": [],
+                    "multiple": true,
+                    "searchable": true,
+                    "search": {
+                        "url": "http://localhost/_inertia-forms/search",
+                        "token": "<token>",
+                        "field": "reviewers"
+                    }
+                }
+            ]
+        }
+    ],
+    "data": {
+        "author_id": 3,
+        "reviewers": [
+            1,
+            2
+        ]
+    },
+    "hasFiles": false,
+    "scrollToFirstError": true,
+    "resetOnSuccess": false,
+    "class": null,
+    "accent": null,
+    "wizard": null
+}

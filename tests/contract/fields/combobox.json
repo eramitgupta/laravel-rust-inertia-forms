@@ -1,0 +1,44 @@
+{
+    "default": {
+        "schema": {
+            "component": "Combobox",
+            "name": "city",
+            "label": "City",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": "delhi",
+                    "label": "Delhi",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "multiple": false,
+            "searchable": false,
+            "search": null
+        },
+        "initialValue": null,
+        "rules": {
+            "city": [
+                "nullable",
+                "in:\"delhi\""
+            ]
+        },
+        "attributes": {
+            "city": "City",
+            "city.*": "City"
+        },
+        "messages": []
+    }
+}

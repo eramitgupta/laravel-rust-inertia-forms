@@ -1,0 +1,56 @@
+{
+    "email": {
+        "name": [
+            "required",
+            "string",
+            "max:50"
+        ],
+        "email": [
+            "required",
+            "string",
+            "email"
+        ],
+        "contact_method": [
+            "nullable",
+            "in:\"email\",\"phone\""
+        ],
+        "plan": [
+            "nullable",
+            "in:\"free\",\"team\""
+        ],
+        "terms": [
+            "nullable",
+            "boolean",
+            "accepted"
+        ]
+    },
+    "phone": {
+        "name": [
+            "required",
+            "string",
+            "max:50"
+        ],
+        "email": [
+            "required",
+            "string",
+            "email"
+        ],
+        "contact_method": [
+            "nullable",
+            "in:\"email\",\"phone\""
+        ],
+        "phone": [
+            "required",
+            "string"
+        ],
+        "plan": [
+            "nullable",
+            "in:\"free\",\"team\""
+        ],
+        "terms": [
+            "nullable",
+            "boolean",
+            "accepted"
+        ]
+    }
+}

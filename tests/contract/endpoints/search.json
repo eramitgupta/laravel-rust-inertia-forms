@@ -1,0 +1,183 @@
+{
+    "match": {
+        "request": {
+            "form": "<token>",
+            "field": "author_id",
+            "search": "mor"
+        },
+        "response": {
+            "status": 200,
+            "contentType": "application/json",
+            "body": {
+                "options": [
+                    {
+                        "value": 3,
+                        "label": "Morgan Vale",
+                        "description": "morgan@example.test",
+                        "disabled": false
+                    }
+                ]
+            }
+        }
+    },
+    "all": {
+        "request": {
+            "form": "<token>",
+            "field": "author_id"
+        },
+        "response": {
+            "status": 200,
+            "contentType": "application/json",
+            "body": {
+                "options": [
+                    {
+                        "value": 1,
+                        "label": "Avery Stone",
+                        "description": "avery@example.test",
+                        "disabled": false
+                    },
+                    {
+                        "value": 2,
+                        "label": "Rowan Example",
+                        "description": "rowan@example.test",
+                        "disabled": false
+                    },
+                    {
+                        "value": 3,
+                        "label": "Morgan Vale",
+                        "description": "morgan@example.test",
+                        "disabled": false
+                    }
+                ]
+            }
+        }
+    },
+    "empty_result": {
+        "request": {
+            "form": "<token>",
+            "field": "reviewers",
+            "search": "x"
+        },
+        "response": {
+            "status": 200,
+            "contentType": "application/json",
+            "body": {
+                "options": []
+            }
+        }
+    },
+    "tampered": {
+        "request": {
+            "form": "tampered",
+            "field": "author_id"
+        },
+        "response": {
+            "status": 404,
+            "contentType": "application/json",
+            "body": {
+                "message": ""
+            }
+        }
+    },
+    "not_a_form": {
+        "request": {
+            "form": "<token of a type that is not a form>",
+            "field": "author_id"
+        },
+        "response": {
+            "status": 404,
+            "contentType": "application/json",
+            "body": {
+                "message": ""
+            }
+        }
+    },
+    "unknown_field": {
+        "request": {
+            "form": "<token>",
+            "field": "missing"
+        },
+        "response": {
+            "status": 404,
+            "contentType": "application/json",
+            "body": {
+                "message": ""
+            }
+        }
+    },
+    "missing_field": {
+        "request": {
+            "form": "<token>"
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The field field is required.",
+                "errors": {
+                    "field": [
+                        "The field field is required."
+                    ]
+                }
+            }
+        }
+    },
+    "missing_everything": {
+        "request": [],
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The form field is required. (and 1 more error)",
+                "errors": {
+                    "form": [
+                        "The form field is required."
+                    ],
+                    "field": [
+                        "The field field is required."
+                    ]
+                }
+            }
+        }
+    },
+    "long_search": {
+        "request": {
+            "form": "<token>",
+            "field": "author_id",
+            "search": "256 x"
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The search field must not be greater than 255 characters.",
+                "errors": {
+                    "search": [
+                        "The search field must not be greater than 255 characters."
+                    ]
+                }
+            }
+        }
+    },
+    "search_not_string": {
+        "request": {
+            "form": "<token>",
+            "field": "author_id",
+            "search": [
+                "x"
+            ]
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The search field must be a string.",
+                "errors": {
+                    "search": [
+                        "The search field must be a string."
+                    ]
+                }
+            }
+        }
+    }
+}

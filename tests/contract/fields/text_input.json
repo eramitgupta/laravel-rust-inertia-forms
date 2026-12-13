@@ -1,0 +1,347 @@
+{
+    "default": {
+        "schema": {
+            "component": "TextInput",
+            "name": "name",
+            "label": "Name",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "text",
+            "minLength": null,
+            "maxLength": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": null
+        },
+        "initialValue": "",
+        "rules": {
+            "name": [
+                "nullable",
+                "string"
+            ]
+        },
+        "attributes": {
+            "name": "Name",
+            "name.*": "Name"
+        },
+        "messages": []
+    },
+    "email": {
+        "schema": {
+            "component": "TextInput",
+            "name": "email",
+            "label": "Email",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": true,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "email",
+            "minLength": null,
+            "maxLength": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": null
+        },
+        "initialValue": "",
+        "rules": {
+            "email": [
+                "required",
+                "string",
+                "email"
+            ]
+        },
+        "attributes": {
+            "email": "Email",
+            "email.*": "Email"
+        },
+        "messages": []
+    },
+    "password": {
+        "schema": {
+            "component": "TextInput",
+            "name": "password",
+            "label": "Password",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "password",
+            "minLength": 8,
+            "maxLength": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": "current-password"
+        },
+        "initialValue": "",
+        "rules": {
+            "password": [
+                "nullable",
+                "string",
+                "min:8"
+            ]
+        },
+        "attributes": {
+            "password": "Password",
+            "password.*": "Password"
+        },
+        "messages": []
+    },
+    "number": {
+        "schema": {
+            "component": "TextInput",
+            "name": "age",
+            "label": "Age",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "number",
+            "minLength": null,
+            "maxLength": null,
+            "min": 18,
+            "max": 99,
+            "step": 1,
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": null
+        },
+        "initialValue": "",
+        "rules": {
+            "age": [
+                "nullable",
+                "numeric",
+                "min:18",
+                "max:99"
+            ]
+        },
+        "attributes": {
+            "age": "Age",
+            "age.*": "Age"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "TextInput",
+            "name": "website",
+            "label": "Website",
+            "help": "Your site",
+            "placeholder": "https://",
+            "required": true,
+            "disabled": true,
+            "readonly": true,
+            "autofocus": false,
+            "columnSpan": 6,
+            "class": "w-full",
+            "visibility": [
+                {
+                    "field": "kind",
+                    "operator": "=",
+                    "value": "site",
+                    "negate": false
+                },
+                {
+                    "field": "archived",
+                    "operator": "truthy",
+                    "value": null,
+                    "negate": true
+                }
+            ],
+            "clearWhenHidden": true,
+            "clearable": true,
+            "emptyValue": "",
+            "type": "url",
+            "minLength": 3,
+            "maxLength": 80,
+            "min": null,
+            "max": null,
+            "step": null,
+            "prefix": "https://",
+            "suffix": ".com",
+            "autocomplete": "url"
+        },
+        "initialValue": "https://erag.in",
+        "rules": {
+            "website": [
+                "required",
+                "string",
+                "url",
+                "min:3",
+                "max:80",
+                "starts_with:https",
+                "lowercase",
+                "active_url"
+            ]
+        },
+        "attributes": {
+            "website": "Website",
+            "website.*": "Website"
+        },
+        "messages": []
+    },
+    "tel": {
+        "schema": {
+            "component": "TextInput",
+            "name": "phone",
+            "label": "Phone",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "tel",
+            "minLength": null,
+            "maxLength": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": null
+        },
+        "initialValue": "",
+        "rules": {
+            "phone": [
+                "nullable",
+                "string"
+            ]
+        },
+        "attributes": {
+            "phone": "Phone",
+            "phone.*": "Phone"
+        },
+        "messages": []
+    },
+    "search": {
+        "schema": {
+            "component": "TextInput",
+            "name": "q",
+            "label": "Q",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "search",
+            "minLength": null,
+            "maxLength": null,
+            "min": null,
+            "max": null,
+            "step": "any",
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": null
+        },
+        "initialValue": "",
+        "rules": {
+            "q": [
+                "nullable",
+                "string"
+            ]
+        },
+        "attributes": {
+            "q": "Q",
+            "q.*": "Q"
+        },
+        "messages": []
+    },
+    "decimal": {
+        "schema": {
+            "component": "TextInput",
+            "name": "price",
+            "label": "Price",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "type": "number",
+            "minLength": null,
+            "maxLength": null,
+            "min": 0.5,
+            "max": 10.25,
+            "step": 0.25,
+            "prefix": null,
+            "suffix": null,
+            "autocomplete": null
+        },
+        "initialValue": "",
+        "rules": {
+            "price": [
+                "nullable",
+                "numeric",
+                "min:0.5",
+                "max:10.25"
+            ]
+        },
+        "attributes": {
+            "price": "Price",
+            "price.*": "Price"
+        },
+        "messages": []
+    }
+}

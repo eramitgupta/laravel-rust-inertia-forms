@@ -1,0 +1,19 @@
+{
+    "errors": {
+        "name": [
+            "The Name field is required."
+        ],
+        "email": [
+            "The Email field is required."
+        ],
+        "phone": [
+            "The Phone field is required."
+        ],
+        "plan": [
+            "The selected Plan is invalid."
+        ],
+        "terms": [
+            "The I agree field must be accepted."
+        ]
+    }
+}

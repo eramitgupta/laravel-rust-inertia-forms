@@ -1,0 +1,89 @@
+{
+    "eq": [
+        {
+            "field": "type",
+            "operator": "=",
+            "value": "business",
+            "negate": false
+        }
+    ],
+    "op": [
+        {
+            "field": "age",
+            "operator": ">=",
+            "value": 18,
+            "negate": false
+        }
+    ],
+    "in": [
+        {
+            "field": "country",
+            "operator": "in",
+            "value": [
+                "IN",
+                "US"
+            ],
+            "negate": false
+        }
+    ],
+    "valueless": [
+        {
+            "field": "bio",
+            "operator": "not_empty",
+            "value": null,
+            "negate": false
+        }
+    ],
+    "bool": [
+        {
+            "field": "active",
+            "operator": "=",
+            "value": true,
+            "negate": false
+        }
+    ],
+    "enum": [
+        {
+            "field": "plan",
+            "operator": "=",
+            "value": "team",
+            "negate": false
+        }
+    ],
+    "negate": [
+        {
+            "field": "tags",
+            "operator": "contains",
+            "value": "vip",
+            "negate": true
+        }
+    ],
+    "many": [
+        {
+            "field": "a",
+            "operator": "truthy",
+            "value": null,
+            "negate": false
+        },
+        {
+            "field": "b",
+            "operator": "!=",
+            "value": "x",
+            "negate": false
+        },
+        {
+            "field": "c",
+            "operator": "empty",
+            "value": null,
+            "negate": true
+        }
+    ],
+    "null": [
+        {
+            "field": "x",
+            "operator": "=",
+            "value": null,
+            "negate": false
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "validated": {
+        "name": "Amit",
+        "email": "amit@example.com",
+        "contact_method": "email",
+        "plan": "team",
+        "terms": true
+    }
+}

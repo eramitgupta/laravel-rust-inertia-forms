@@ -1,0 +1,110 @@
+{
+    "default": {
+        "schema": {
+            "component": "Submit",
+            "name": "Save",
+            "label": "Save",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "processingLabel": null,
+            "variant": "primary",
+            "size": "md",
+            "fullWidth": false,
+            "icon": null,
+            "iconPosition": "left",
+            "iconSvg": null,
+            "intent": null,
+            "disableUntilDirty": false
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "Save": "Save",
+            "Save.*": "Save"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Submit",
+            "name": "Publish",
+            "label": "Publish now",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "processingLabel": "Publishing…",
+            "variant": "danger",
+            "size": "lg",
+            "fullWidth": true,
+            "icon": "rocket",
+            "iconPosition": "right",
+            "iconSvg": "<path d=\"M12 2c3 2 5 5.5 5 10v4H7v-4c0-4.5 2-8 5-10zM7 12l-3 3v4l3-1.5M17 12l3 3v4l-3-1.5M10 19l2 3 2-3M10.5 9.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0\"/>",
+            "intent": {
+                "key": "action",
+                "value": "publish"
+            },
+            "disableUntilDirty": true
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "Publish": "Publish now",
+            "Publish.*": "Publish now"
+        },
+        "messages": []
+    },
+    "built_in_icon": {
+        "schema": {
+            "component": "Submit",
+            "name": "Send",
+            "label": "Send",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "processingLabel": null,
+            "variant": "primary",
+            "size": "md",
+            "fullWidth": false,
+            "icon": "send",
+            "iconPosition": "left",
+            "iconSvg": null,
+            "intent": null,
+            "disableUntilDirty": false
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "Send": "Send",
+            "Send.*": "Send"
+        },
+        "messages": []
+    }
+}

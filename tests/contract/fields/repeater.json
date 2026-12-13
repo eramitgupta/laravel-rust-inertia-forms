@@ -1,0 +1,202 @@
+{
+    "default": {
+        "schema": {
+            "component": "Repeater",
+            "name": "links",
+            "label": "Links",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "blocks": [
+                {
+                    "name": "item",
+                    "label": "Item",
+                    "description": null,
+                    "icon": "I",
+                    "columns": 1,
+                    "titleFrom": null,
+                    "fields": [
+                        {
+                            "component": "TextInput",
+                            "name": "url",
+                            "label": "Url",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "type": "text",
+                            "minLength": null,
+                            "maxLength": null,
+                            "min": null,
+                            "max": null,
+                            "step": null,
+                            "prefix": null,
+                            "suffix": null,
+                            "autocomplete": null
+                        }
+                    ],
+                    "defaults": {
+                        "url": ""
+                    }
+                }
+            ],
+            "addActionLabel": null,
+            "reorderable": true,
+            "addable": true,
+            "deletable": true,
+            "collapsible": true,
+            "collapsed": false,
+            "minItems": null,
+            "maxItems": null
+        },
+        "initialValue": [],
+        "rules": {
+            "links": [
+                "nullable",
+                "array"
+            ],
+            "links.*": [
+                "array"
+            ]
+        },
+        "attributes": {
+            "links": "Links",
+            "links.*": "Links"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Repeater",
+            "name": "links",
+            "label": "Links",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "blocks": [
+                {
+                    "name": "item",
+                    "label": "Link",
+                    "description": null,
+                    "icon": "L",
+                    "columns": 2,
+                    "titleFrom": "label",
+                    "fields": [
+                        {
+                            "component": "TextInput",
+                            "name": "label",
+                            "label": "Label",
+                            "help": null,
+                            "placeholder": null,
+                            "required": true,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "type": "text",
+                            "minLength": null,
+                            "maxLength": null,
+                            "min": null,
+                            "max": null,
+                            "step": null,
+                            "prefix": null,
+                            "suffix": null,
+                            "autocomplete": null
+                        },
+                        {
+                            "component": "TextInput",
+                            "name": "url",
+                            "label": "Url",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "type": "url",
+                            "minLength": null,
+                            "maxLength": null,
+                            "min": null,
+                            "max": null,
+                            "step": null,
+                            "prefix": null,
+                            "suffix": null,
+                            "autocomplete": null
+                        }
+                    ],
+                    "defaults": {
+                        "label": "",
+                        "url": ""
+                    }
+                }
+            ],
+            "addActionLabel": "New link",
+            "reorderable": true,
+            "addable": true,
+            "deletable": true,
+            "collapsible": true,
+            "collapsed": true,
+            "minItems": 1,
+            "maxItems": 4
+        },
+        "initialValue": [
+            {
+                "label": "Docs",
+                "url": ""
+            }
+        ],
+        "rules": {
+            "links": [
+                "nullable",
+                "array",
+                "min:1",
+                "max:4"
+            ],
+            "links.*": [
+                "array"
+            ]
+        },
+        "attributes": {
+            "links": "Links",
+            "links.*": "Links"
+        },
+        "messages": []
+    }
+}

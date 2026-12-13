@@ -1,0 +1,121 @@
+{
+    "default": {
+        "schema": {
+            "component": "Slug",
+            "name": "slug",
+            "label": "Slug",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "from": null,
+            "separator": "-",
+            "lowercase": true,
+            "maxLength": 255,
+            "prefix": null
+        },
+        "initialValue": "",
+        "rules": {
+            "slug": [
+                "nullable",
+                "string",
+                "max:255",
+                "regex:/^[a-z0-9]+(?:\\-[a-z0-9]+)*$/"
+            ]
+        },
+        "attributes": {
+            "slug": "Slug",
+            "slug.*": "Slug"
+        },
+        "messages": {
+            "slug.regex": "The :attribute may only contain lower-case letters, numbers and single dashes."
+        }
+    },
+    "full": {
+        "schema": {
+            "component": "Slug",
+            "name": "slug",
+            "label": "Slug",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "from": "title",
+            "separator": "_",
+            "lowercase": false,
+            "maxLength": 60,
+            "prefix": "erag.in/blog/"
+        },
+        "initialValue": "",
+        "rules": {
+            "slug": [
+                "required",
+                "string",
+                "max:60",
+                "regex:/^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$/"
+            ]
+        },
+        "attributes": {
+            "slug": "Slug",
+            "slug.*": "Slug"
+        },
+        "messages": {
+            "slug.regex": "The :attribute may only contain letters, numbers and single underscores."
+        }
+    },
+    "no_max": {
+        "schema": {
+            "component": "Slug",
+            "name": "slug",
+            "label": "Slug",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "from": null,
+            "separator": "-",
+            "lowercase": true,
+            "maxLength": null,
+            "prefix": null
+        },
+        "initialValue": "",
+        "rules": {
+            "slug": [
+                "nullable",
+                "string",
+                "regex:/^[a-z0-9]+(?:\\-[a-z0-9]+)*$/"
+            ]
+        },
+        "attributes": {
+            "slug": "Slug",
+            "slug.*": "Slug"
+        },
+        "messages": {
+            "slug.regex": "The :attribute may only contain lower-case letters, numbers and single dashes."
+        }
+    }
+}

@@ -1,0 +1,191 @@
+{
+    "default": {
+        "schema": {
+            "component": "Composer",
+            "name": "reply",
+            "label": "Reply",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "message": "",
+                "attachments": []
+            },
+            "attachments": false,
+            "accept": [],
+            "maxFiles": 5,
+            "maxSize": null,
+            "maxLength": null,
+            "submitOnEnter": true,
+            "sendLabel": null,
+            "rows": 1,
+            "quickReplies": []
+        },
+        "initialValue": {
+            "message": "",
+            "attachments": []
+        },
+        "rules": {
+            "reply": [
+                "nullable",
+                "array:message,attachments",
+                null
+            ],
+            "reply.message": [
+                "nullable",
+                "string"
+            ],
+            "reply.attachments": [
+                "prohibited"
+            ]
+        },
+        "attributes": {
+            "reply": "Reply",
+            "reply.*": "Reply",
+            "reply.message": "Reply",
+            "reply.attachments": "Reply attachments",
+            "reply.attachments.*": "Reply attachment"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Composer",
+            "name": "reply",
+            "label": "Reply",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "message": "",
+                "attachments": []
+            },
+            "attachments": true,
+            "accept": [
+                "pdf",
+                "png"
+            ],
+            "maxFiles": 2,
+            "maxSize": 1024,
+            "maxLength": 500,
+            "submitOnEnter": false,
+            "sendLabel": "Reply",
+            "rows": 3,
+            "quickReplies": [
+                "Thanks!",
+                "7"
+            ]
+        },
+        "initialValue": {
+            "message": "",
+            "attachments": []
+        },
+        "rules": {
+            "reply": [
+                "required",
+                "array:message,attachments",
+                "<closure>"
+            ],
+            "reply.message": [
+                "nullable",
+                "string",
+                "max:500"
+            ],
+            "reply.attachments": [
+                "nullable",
+                "array",
+                "max:2"
+            ],
+            "reply.attachments.*": [
+                "file",
+                "extensions:pdf,png",
+                "max:1024"
+            ]
+        },
+        "attributes": {
+            "reply": "Reply",
+            "reply.*": "Reply",
+            "reply.message": "Reply",
+            "reply.attachments": "Reply attachments",
+            "reply.attachments.*": "Reply attachment"
+        },
+        "messages": []
+    },
+    "attachments": {
+        "schema": {
+            "component": "Composer",
+            "name": "note",
+            "label": "Note",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "message": "",
+                "attachments": []
+            },
+            "attachments": true,
+            "accept": [],
+            "maxFiles": null,
+            "maxSize": null,
+            "maxLength": null,
+            "submitOnEnter": true,
+            "sendLabel": null,
+            "rows": 1,
+            "quickReplies": []
+        },
+        "initialValue": {
+            "message": "",
+            "attachments": []
+        },
+        "rules": {
+            "note": [
+                "nullable",
+                "array:message,attachments",
+                null
+            ],
+            "note.message": [
+                "nullable",
+                "string"
+            ],
+            "note.attachments": [
+                "nullable",
+                "array"
+            ],
+            "note.attachments.*": [
+                "file"
+            ]
+        },
+        "attributes": {
+            "note": "Note",
+            "note.*": "Note",
+            "note.message": "Note",
+            "note.attachments": "Note attachments",
+            "note.attachments.*": "Note attachment"
+        },
+        "messages": []
+    }
+}

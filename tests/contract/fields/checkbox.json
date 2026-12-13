@@ -1,0 +1,101 @@
+{
+    "default": {
+        "schema": {
+            "component": "Checkbox",
+            "name": "terms",
+            "label": "Terms",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": false,
+            "trueValue": true,
+            "falseValue": false
+        },
+        "initialValue": false,
+        "rules": {
+            "terms": [
+                "nullable",
+                "boolean"
+            ]
+        },
+        "attributes": {
+            "terms": "Terms",
+            "terms.*": "Terms"
+        },
+        "messages": []
+    },
+    "required": {
+        "schema": {
+            "component": "Checkbox",
+            "name": "terms",
+            "label": "I agree",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": false,
+            "trueValue": true,
+            "falseValue": false
+        },
+        "initialValue": false,
+        "rules": {
+            "terms": [
+                "required",
+                "accepted"
+            ]
+        },
+        "attributes": {
+            "terms": "I agree",
+            "terms.*": "I agree"
+        },
+        "messages": []
+    },
+    "custom": {
+        "schema": {
+            "component": "Checkbox",
+            "name": "newsletter",
+            "label": "Newsletter",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "no",
+            "trueValue": "yes",
+            "falseValue": "no"
+        },
+        "initialValue": "yes",
+        "rules": {
+            "newsletter": [
+                "nullable",
+                "in:\"yes\",\"no\""
+            ]
+        },
+        "attributes": {
+            "newsletter": "Newsletter",
+            "newsletter.*": "Newsletter"
+        },
+        "messages": []
+    }
+}

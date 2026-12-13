@@ -1,0 +1,10 @@
+{
+    "errors": {
+        "email": [
+            "We need your Email."
+        ],
+        "name": [
+            "The full name field is required."
+        ]
+    }
+}

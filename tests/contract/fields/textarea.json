@@ -1,0 +1,76 @@
+{
+    "default": {
+        "schema": {
+            "component": "Textarea",
+            "name": "bio",
+            "label": "Bio",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "rows": 3,
+            "autoResize": false,
+            "minLength": null,
+            "maxLength": null,
+            "showCharacterCount": false
+        },
+        "initialValue": "",
+        "rules": {
+            "bio": [
+                "nullable",
+                "string"
+            ]
+        },
+        "attributes": {
+            "bio": "Bio",
+            "bio.*": "Bio"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Textarea",
+            "name": "bio",
+            "label": "Bio",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "rows": 6,
+            "autoResize": true,
+            "minLength": 10,
+            "maxLength": 500,
+            "showCharacterCount": true
+        },
+        "initialValue": "",
+        "rules": {
+            "bio": [
+                "required",
+                "string",
+                "min:10",
+                "max:500"
+            ]
+        },
+        "attributes": {
+            "bio": "Bio",
+            "bio.*": "Bio"
+        },
+        "messages": []
+    }
+}

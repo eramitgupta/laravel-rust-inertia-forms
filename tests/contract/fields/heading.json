@@ -1,0 +1,58 @@
+{
+    "default": {
+        "schema": {
+            "component": "Heading",
+            "name": "_display_2",
+            "label": "Display 2",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 12,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "text": "Billing details",
+            "level": 3
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_2": "Display 2",
+            "_display_2.*": "Display 2"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Heading",
+            "name": "_display_3",
+            "label": "Display 3",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 6,
+            "class": "mt-4",
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "text": "Billing details",
+            "level": 4
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_3": "Display 3",
+            "_display_3.*": "Display 3"
+        },
+        "messages": []
+    }
+}

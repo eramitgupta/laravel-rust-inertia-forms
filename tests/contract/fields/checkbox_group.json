@@ -1,0 +1,112 @@
+{
+    "default": {
+        "schema": {
+            "component": "CheckboxGroup",
+            "name": "tags",
+            "label": "Tags",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "options": [
+                {
+                    "value": "a",
+                    "label": "a",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "b",
+                    "label": "b",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "c",
+                    "label": "c",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "inline": false,
+            "columns": null,
+            "buttons": false
+        },
+        "initialValue": [],
+        "rules": {
+            "tags": [
+                "nullable",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\",\"b\",\"c\""
+            ]
+        },
+        "attributes": {
+            "tags": "Tags",
+            "tags.*": "Tags"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "CheckboxGroup",
+            "name": "tags",
+            "label": "Tags",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "options": [
+                {
+                    "value": "a",
+                    "label": "A",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "b",
+                    "label": "B",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "inline": true,
+            "columns": 3,
+            "buttons": true
+        },
+        "initialValue": [
+            "a"
+        ],
+        "rules": {
+            "tags": [
+                "required",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\",\"b\""
+            ]
+        },
+        "attributes": {
+            "tags": "Tags",
+            "tags.*": "Tags"
+        },
+        "messages": []
+    }
+}

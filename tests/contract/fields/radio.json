@@ -1,0 +1,98 @@
+{
+    "default": {
+        "schema": {
+            "component": "Radio",
+            "name": "status",
+            "label": "Status",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": "draft",
+                    "label": "draft",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "live",
+                    "label": "live",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "inline": false,
+            "columns": null,
+            "buttons": false
+        },
+        "initialValue": null,
+        "rules": {
+            "status": [
+                "nullable",
+                "in:\"draft\",\"live\""
+            ]
+        },
+        "attributes": {
+            "status": "Status",
+            "status.*": "Status"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Radio",
+            "name": "status",
+            "label": "Status",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": "draft",
+                    "label": "Draft",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "live",
+                    "label": "Live",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "inline": true,
+            "columns": 2,
+            "buttons": true
+        },
+        "initialValue": "live",
+        "rules": {
+            "status": [
+                "required",
+                "in:\"draft\",\"live\""
+            ]
+        },
+        "attributes": {
+            "status": "Status",
+            "status.*": "Status"
+        },
+        "messages": []
+    }
+}

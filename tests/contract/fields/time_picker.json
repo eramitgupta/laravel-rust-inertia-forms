@@ -1,0 +1,109 @@
+{
+    "default": {
+        "schema": {
+            "component": "TimePicker",
+            "name": "at",
+            "label": "At",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "withSeconds": false,
+            "minTime": null,
+            "maxTime": null,
+            "minuteStep": 5
+        },
+        "initialValue": "",
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i"
+            ]
+        },
+        "attributes": {
+            "at": "At",
+            "at.*": "At"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "TimePicker",
+            "name": "at",
+            "label": "At",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "withSeconds": true,
+            "minTime": "09:00:00",
+            "maxTime": "17:30:00",
+            "minuteStep": 15
+        },
+        "initialValue": "10:00:00",
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i:s",
+                "after_or_equal:09:00:00",
+                "before_or_equal:17:30:00"
+            ]
+        },
+        "attributes": {
+            "at": "At",
+            "at.*": "At"
+        },
+        "messages": []
+    },
+    "clamped": {
+        "schema": {
+            "component": "TimePicker",
+            "name": "at",
+            "label": "At",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "withSeconds": false,
+            "minTime": null,
+            "maxTime": null,
+            "minuteStep": 30
+        },
+        "initialValue": "",
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i"
+            ]
+        },
+        "attributes": {
+            "at": "At",
+            "at.*": "At"
+        },
+        "messages": []
+    }
+}

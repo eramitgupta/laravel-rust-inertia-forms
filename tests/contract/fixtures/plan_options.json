@@ -1,0 +1,14 @@
+[
+    {
+        "value": "free",
+        "label": "Free plan",
+        "description": null,
+        "disabled": false
+    },
+    {
+        "value": "team",
+        "label": "Team plan",
+        "description": null,
+        "disabled": false
+    }
+]

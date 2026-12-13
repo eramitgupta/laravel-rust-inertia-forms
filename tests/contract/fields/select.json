@@ -1,0 +1,259 @@
+{
+    "default": {
+        "schema": {
+            "component": "Combobox",
+            "name": "plan",
+            "label": "Plan",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": "free",
+                    "label": "Free",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "team",
+                    "label": "Team",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "multiple": false,
+            "searchable": false,
+            "search": null
+        },
+        "initialValue": null,
+        "rules": {
+            "plan": [
+                "nullable",
+                "in:\"free\",\"team\""
+            ]
+        },
+        "attributes": {
+            "plan": "Plan",
+            "plan.*": "Plan"
+        },
+        "messages": []
+    },
+    "list": {
+        "schema": {
+            "component": "Combobox",
+            "name": "size",
+            "label": "Size",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": "S",
+                    "label": "S",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "M",
+                    "label": "M",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "L",
+                    "label": "L",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "multiple": false,
+            "searchable": false,
+            "search": null
+        },
+        "initialValue": "M",
+        "rules": {
+            "size": [
+                "nullable",
+                "in:\"S\",\"M\",\"L\""
+            ]
+        },
+        "attributes": {
+            "size": "Size",
+            "size.*": "Size"
+        },
+        "messages": []
+    },
+    "enum": {
+        "schema": {
+            "component": "Combobox",
+            "name": "plan",
+            "label": "Plan",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": "free",
+                    "label": "Free plan",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "team",
+                    "label": "Team plan",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "multiple": false,
+            "searchable": false,
+            "search": null
+        },
+        "initialValue": "team",
+        "rules": {
+            "plan": [
+                "nullable",
+                "in:\"free\",\"team\""
+            ]
+        },
+        "attributes": {
+            "plan": "Plan",
+            "plan.*": "Plan"
+        },
+        "messages": []
+    },
+    "rows": {
+        "schema": {
+            "component": "Combobox",
+            "name": "role",
+            "label": "Role",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "options": [
+                {
+                    "value": 1,
+                    "label": "Admin",
+                    "description": "Everything",
+                    "disabled": true
+                },
+                {
+                    "value": 2,
+                    "label": "Editor",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": 2,
+                    "label": "2",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "multiple": false,
+            "searchable": false,
+            "search": null
+        },
+        "initialValue": null,
+        "rules": {
+            "role": [
+                "nullable",
+                "in:\"2\",\"2\""
+            ]
+        },
+        "attributes": {
+            "role": "Role",
+            "role.*": "Role"
+        },
+        "messages": []
+    },
+    "multiple": {
+        "schema": {
+            "component": "Combobox",
+            "name": "tags",
+            "label": "Tags",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "options": [
+                {
+                    "value": "a",
+                    "label": "a",
+                    "description": null,
+                    "disabled": false
+                },
+                {
+                    "value": "b",
+                    "label": "b",
+                    "description": null,
+                    "disabled": false
+                }
+            ],
+            "multiple": true,
+            "searchable": true,
+            "search": null
+        },
+        "initialValue": [
+            "b"
+        ],
+        "rules": {
+            "tags": [
+                "required",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\",\"b\""
+            ]
+        },
+        "attributes": {
+            "tags": "Tags",
+            "tags.*": "Tags"
+        },
+        "messages": []
+    }
+}

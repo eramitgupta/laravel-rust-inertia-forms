@@ -1,0 +1,29 @@
+{
+    "default": {
+        "schema": {
+            "component": "Text",
+            "name": "_display_4",
+            "label": "Display 4",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 12,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "text": "Use the legal entity name."
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_4": "Display 4",
+            "_display_4.*": "Display 4"
+        },
+        "messages": []
+    }
+}

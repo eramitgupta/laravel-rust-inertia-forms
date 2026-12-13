@@ -1,0 +1,78 @@
+{
+    "default": {
+        "schema": {
+            "component": "Slider",
+            "name": "volume",
+            "label": "Volume",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "showValue": true,
+            "suffix": null
+        },
+        "initialValue": 0,
+        "rules": {
+            "volume": [
+                "nullable",
+                "numeric",
+                "min:0",
+                "max:100"
+            ]
+        },
+        "attributes": {
+            "volume": "Volume",
+            "volume.*": "Volume"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Slider",
+            "name": "opacity",
+            "label": "Opacity",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": 0.5,
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.1,
+            "showValue": false,
+            "suffix": "%"
+        },
+        "initialValue": 0.5,
+        "rules": {
+            "opacity": [
+                "nullable",
+                "numeric",
+                "min:0.5",
+                "max:1.5"
+            ]
+        },
+        "attributes": {
+            "opacity": "Opacity",
+            "opacity.*": "Opacity"
+        },
+        "messages": []
+    }
+}

@@ -1,0 +1,107 @@
+{
+    "default": {
+        "schema": {
+            "component": "Toggle",
+            "name": "active",
+            "label": "Active",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": false,
+            "trueValue": true,
+            "falseValue": false,
+            "onLabel": null,
+            "offLabel": null
+        },
+        "initialValue": false,
+        "rules": {
+            "active": [
+                "nullable",
+                "boolean"
+            ]
+        },
+        "attributes": {
+            "active": "Active",
+            "active.*": "Active"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Toggle",
+            "name": "status",
+            "label": "Status",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "off",
+            "trueValue": "on",
+            "falseValue": "off",
+            "onLabel": "On",
+            "offLabel": "Off"
+        },
+        "initialValue": "off",
+        "rules": {
+            "status": [
+                "required",
+                "in:\"on\""
+            ]
+        },
+        "attributes": {
+            "status": "Status",
+            "status.*": "Status"
+        },
+        "messages": []
+    },
+    "int": {
+        "schema": {
+            "component": "Toggle",
+            "name": "enabled",
+            "label": "Enabled",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": 0,
+            "trueValue": 1,
+            "falseValue": 0,
+            "onLabel": null,
+            "offLabel": null
+        },
+        "initialValue": 0,
+        "rules": {
+            "enabled": [
+                "nullable",
+                "in:\"1\",\"0\""
+            ]
+        },
+        "attributes": {
+            "enabled": "Enabled",
+            "enabled.*": "Enabled"
+        },
+        "messages": []
+    }
+}

@@ -1,0 +1,4 @@
+{
+    "search": "http://localhost/_inertia-forms/search",
+    "validateStep": "http://localhost/_inertia-forms/validate-step"
+}

@@ -1,0 +1,27 @@
+{
+    "invalid_json": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+            "message": "The Email field is required. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The Email field is required."
+                ],
+                "terms": [
+                    "The I agree field must be accepted."
+                ]
+            }
+        }
+    },
+    "valid_json": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+            "name": "Amit",
+            "email": "amit@example.com",
+            "contact_method": "email",
+            "terms": true
+        }
+    }
+}

@@ -1,0 +1,173 @@
+{
+    "invalid": {
+        "request": {
+            "form": "<token>",
+            "step": 0,
+            "data": {
+                "name": "Jane"
+            }
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The Email field is required.",
+                "errors": {
+                    "email": [
+                        "The Email field is required."
+                    ]
+                }
+            }
+        }
+    },
+    "valid": {
+        "request": {
+            "form": "<token>",
+            "step": 0,
+            "data": {
+                "name": "Jane",
+                "email": "jane@example.test"
+            }
+        },
+        "response": {
+            "status": 204,
+            "contentType": null,
+            "body": null
+        }
+    },
+    "files_wait": {
+        "request": {
+            "form": "<token>",
+            "step": 1,
+            "data": {
+                "company": "Acme"
+            }
+        },
+        "response": {
+            "status": 204,
+            "contentType": null,
+            "body": null
+        }
+    },
+    "conditional_step": {
+        "request": {
+            "form": "<token>",
+            "step": 2,
+            "data": {
+                "company": "Acme",
+                "bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The Bio field must not be greater than 20 characters.",
+                "errors": {
+                    "bio": [
+                        "The Bio field must not be greater than 20 characters."
+                    ]
+                }
+            }
+        }
+    },
+    "out_of_range": {
+        "request": {
+            "form": "<token>",
+            "step": 9,
+            "data": []
+        },
+        "response": {
+            "status": 204,
+            "contentType": null,
+            "body": null
+        }
+    },
+    "no_data": {
+        "request": {
+            "form": "<token>",
+            "step": 0
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The Name field is required. (and 1 more error)",
+                "errors": {
+                    "name": [
+                        "The Name field is required."
+                    ],
+                    "email": [
+                        "The Email field is required."
+                    ]
+                }
+            }
+        }
+    },
+    "tampered": {
+        "request": {
+            "form": "tampered",
+            "step": 0
+        },
+        "response": {
+            "status": 404,
+            "contentType": "application/json",
+            "body": {
+                "message": ""
+            }
+        }
+    },
+    "not_wizard": {
+        "request": {
+            "form": "<ContactForm token>",
+            "step": 0
+        },
+        "response": {
+            "status": 404,
+            "contentType": "application/json",
+            "body": {
+                "message": ""
+            }
+        }
+    },
+    "bad_step": {
+        "request": {
+            "form": "<token>",
+            "step": -1,
+            "data": "x"
+        },
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The step field must be at least 0. (and 1 more error)",
+                "errors": {
+                    "step": [
+                        "The step field must be at least 0."
+                    ],
+                    "data": [
+                        "The data field must be an array."
+                    ]
+                }
+            }
+        }
+    },
+    "missing": {
+        "request": [],
+        "response": {
+            "status": 422,
+            "contentType": "application/json",
+            "body": {
+                "message": "The form field is required. (and 1 more error)",
+                "errors": {
+                    "form": [
+                        "The form field is required."
+                    ],
+                    "step": [
+                        "The step field is required."
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "default": {
+        "schema": {
+            "component": "Html",
+            "name": "_display_5",
+            "label": "Display 5",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": 12,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "html": "<strong>Trusted</strong> copy"
+        },
+        "initialValue": "",
+        "rules": [],
+        "attributes": {
+            "_display_5": "Display 5",
+            "_display_5.*": "Display 5"
+        },
+        "messages": []
+    }
+}

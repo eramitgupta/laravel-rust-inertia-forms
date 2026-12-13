@@ -1,0 +1,154 @@
+{
+    "default": {
+        "schema": {
+            "component": "FileUpload",
+            "name": "avatar",
+            "label": "Avatar",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "multiple": false,
+            "image": false,
+            "accept": null,
+            "maxSize": null,
+            "maxFiles": null
+        },
+        "initialValue": null,
+        "rules": {
+            "avatar": [
+                "nullable",
+                "file"
+            ]
+        },
+        "attributes": {
+            "avatar": "Avatar",
+            "avatar.*": "Avatar"
+        },
+        "messages": []
+    },
+    "image": {
+        "schema": {
+            "component": "FileUpload",
+            "name": "avatar",
+            "label": "Avatar",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "multiple": false,
+            "image": true,
+            "accept": "image/*",
+            "maxSize": 1024,
+            "maxFiles": null
+        },
+        "initialValue": null,
+        "rules": {
+            "avatar": [
+                "required",
+                "image",
+                "max:1024"
+            ]
+        },
+        "attributes": {
+            "avatar": "Avatar",
+            "avatar.*": "Avatar"
+        },
+        "messages": []
+    },
+    "multiple": {
+        "schema": {
+            "component": "FileUpload",
+            "name": "documents",
+            "label": "Documents",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "multiple": true,
+            "image": false,
+            "accept": ".pdf,.docx",
+            "maxSize": 2048,
+            "maxFiles": 3
+        },
+        "initialValue": [],
+        "rules": {
+            "documents": [
+                "nullable",
+                "array",
+                "max:3"
+            ],
+            "documents.*": [
+                "file",
+                "extensions:pdf,docx",
+                "max:2048"
+            ]
+        },
+        "attributes": {
+            "documents": "Documents",
+            "documents.*": "Documents"
+        },
+        "messages": []
+    },
+    "accept_string": {
+        "schema": {
+            "component": "FileUpload",
+            "name": "cv",
+            "label": "Cv",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": null,
+            "multiple": false,
+            "image": false,
+            "accept": ".pdf",
+            "maxSize": null,
+            "maxFiles": null
+        },
+        "initialValue": null,
+        "rules": {
+            "cv": [
+                "nullable",
+                "file",
+                "extensions:pdf"
+            ]
+        },
+        "attributes": {
+            "cv": "Cv",
+            "cv.*": "Cv"
+        },
+        "messages": []
+    }
+}

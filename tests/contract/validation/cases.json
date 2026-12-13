@@ -1,0 +1,1920 @@
+{
+    "required_text": {
+        "input": [],
+        "rules": {
+            "first_name": [
+                "required",
+                "string"
+            ]
+        },
+        "errors": {
+            "first_name": [
+                "The First name field is required."
+            ]
+        }
+    },
+    "email": {
+        "input": {
+            "email": "nope"
+        },
+        "rules": {
+            "email": [
+                "nullable",
+                "string",
+                "email"
+            ]
+        },
+        "errors": {
+            "email": [
+                "The Email field must be a valid email address."
+            ]
+        }
+    },
+    "url": {
+        "input": {
+            "site": "nope"
+        },
+        "rules": {
+            "site": [
+                "nullable",
+                "string",
+                "url"
+            ]
+        },
+        "errors": {
+            "site": [
+                "The Site field must be a valid URL."
+            ]
+        }
+    },
+    "min_string": {
+        "input": {
+            "name": "ab"
+        },
+        "rules": {
+            "name": [
+                "nullable",
+                "string",
+                "min:3"
+            ]
+        },
+        "errors": {
+            "name": [
+                "The Name field must be at least 3 characters."
+            ]
+        }
+    },
+    "max_string": {
+        "input": {
+            "name": "abcd"
+        },
+        "rules": {
+            "name": [
+                "nullable",
+                "string",
+                "max:3"
+            ]
+        },
+        "errors": {
+            "name": [
+                "The Name field must not be greater than 3 characters."
+            ]
+        }
+    },
+    "numeric": {
+        "input": {
+            "age": "abc"
+        },
+        "rules": {
+            "age": [
+                "nullable",
+                "numeric"
+            ]
+        },
+        "errors": {
+            "age": [
+                "The Age field must be a number."
+            ]
+        }
+    },
+    "min_numeric": {
+        "input": {
+            "age": 10
+        },
+        "rules": {
+            "age": [
+                "nullable",
+                "numeric",
+                "min:18"
+            ]
+        },
+        "errors": {
+            "age": [
+                "The Age field must be at least 18."
+            ]
+        }
+    },
+    "max_numeric": {
+        "input": {
+            "age": 100
+        },
+        "rules": {
+            "age": [
+                "nullable",
+                "numeric",
+                "max:99"
+            ]
+        },
+        "errors": {
+            "age": [
+                "The Age field must not be greater than 99."
+            ]
+        }
+    },
+    "string": {
+        "input": {
+            "name": [
+                "x"
+            ]
+        },
+        "rules": {
+            "name": [
+                "nullable",
+                "string"
+            ]
+        },
+        "errors": {
+            "name": [
+                "The Name field must be a string."
+            ]
+        }
+    },
+    "in": {
+        "input": {
+            "plan": "c"
+        },
+        "rules": {
+            "plan": [
+                "nullable",
+                "in:\"a\",\"b\""
+            ]
+        },
+        "errors": {
+            "plan": [
+                "The selected Plan is invalid."
+            ]
+        }
+    },
+    "multiple_array": {
+        "input": {
+            "tags": "a"
+        },
+        "rules": {
+            "tags": [
+                "nullable",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\",\"b\""
+            ]
+        },
+        "errors": {
+            "tags": [
+                "The Tags field must be an array."
+            ]
+        }
+    },
+    "multiple_in": {
+        "input": {
+            "tags": [
+                "a",
+                "c"
+            ]
+        },
+        "rules": {
+            "tags": [
+                "nullable",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\",\"b\""
+            ]
+        },
+        "errors": {
+            "tags.1": [
+                "The selected Tags is invalid."
+            ]
+        }
+    },
+    "radio_in": {
+        "input": {
+            "status": "x"
+        },
+        "rules": {
+            "status": [
+                "nullable",
+                "in:\"draft\",\"live\""
+            ]
+        },
+        "errors": {
+            "status": [
+                "The selected Status is invalid."
+            ]
+        }
+    },
+    "checkbox_accepted": {
+        "input": {
+            "terms": false
+        },
+        "rules": {
+            "terms": [
+                "required",
+                "accepted"
+            ]
+        },
+        "errors": {
+            "terms": [
+                "The I agree field must be accepted."
+            ]
+        }
+    },
+    "checkbox_boolean": {
+        "input": {
+            "terms": "maybe"
+        },
+        "rules": {
+            "terms": [
+                "nullable",
+                "boolean"
+            ]
+        },
+        "errors": {
+            "terms": [
+                "The Terms field must be true or false."
+            ]
+        }
+    },
+    "toggle_custom": {
+        "input": {
+            "status": "off"
+        },
+        "rules": {
+            "status": [
+                "required",
+                "in:\"on\""
+            ]
+        },
+        "errors": {
+            "status": [
+                "The selected Status is invalid."
+            ]
+        }
+    },
+    "toggle_custom_optional": {
+        "input": {
+            "status": "x"
+        },
+        "rules": {
+            "status": [
+                "nullable",
+                "in:\"on\",\"off\""
+            ]
+        },
+        "errors": {
+            "status": [
+                "The selected Status is invalid."
+            ]
+        }
+    },
+    "checkbox_group": {
+        "input": {
+            "tags": [
+                "z"
+            ]
+        },
+        "rules": {
+            "tags": [
+                "required",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\""
+            ]
+        },
+        "errors": {
+            "tags.0": [
+                "The selected Tags is invalid."
+            ]
+        }
+    },
+    "date": {
+        "input": {
+            "day": "nope"
+        },
+        "rules": {
+            "day": [
+                "nullable",
+                "date"
+            ]
+        },
+        "errors": {
+            "day": [
+                "The Day field must be a valid date."
+            ]
+        }
+    },
+    "date_limits": {
+        "input": {
+            "day": "2025-01-01"
+        },
+        "rules": {
+            "day": [
+                "nullable",
+                "date",
+                "after_or_equal:2026-01-01",
+                "before_or_equal:2026-12-31"
+            ]
+        },
+        "errors": {
+            "day": [
+                "The Day field must be a date after or equal to 2026-01-01."
+            ]
+        }
+    },
+    "date_max": {
+        "input": {
+            "day": "2027-01-01"
+        },
+        "rules": {
+            "day": [
+                "nullable",
+                "date",
+                "before_or_equal:2026-12-31"
+            ]
+        },
+        "errors": {
+            "day": [
+                "The Day field must be a date before or equal to 2026-12-31."
+            ]
+        }
+    },
+    "date_range": {
+        "input": {
+            "stay": {
+                "start": "2026-10-22",
+                "end": "2026-10-18"
+            }
+        },
+        "rules": {
+            "stay": [
+                "required",
+                "array"
+            ],
+            "stay.start": [
+                "required",
+                "date"
+            ],
+            "stay.end": [
+                "required",
+                "nullable",
+                "date",
+                "after_or_equal:stay.start"
+            ]
+        },
+        "errors": {
+            "stay.end": [
+                "The Stay field must be a date after or equal to Stay."
+            ]
+        }
+    },
+    "date_range_missing_end": {
+        "input": {
+            "stay": {
+                "start": "2026-10-22",
+                "end": ""
+            }
+        },
+        "rules": {
+            "stay": [
+                "nullable",
+                "array"
+            ],
+            "stay.start": [
+                "nullable",
+                "date"
+            ],
+            "stay.end": [
+                "required_with:stay.start",
+                "nullable",
+                "date",
+                "after_or_equal:stay.start"
+            ]
+        },
+        "errors": {
+            "stay.end": [
+                "The Stay field is required when Stay is present."
+            ]
+        }
+    },
+    "date_range_required": {
+        "input": {
+            "stay": {
+                "start": "",
+                "end": ""
+            }
+        },
+        "rules": {
+            "stay": [
+                "required",
+                "array"
+            ],
+            "stay.start": [
+                "required",
+                "date"
+            ],
+            "stay.end": [
+                "required",
+                "nullable",
+                "date",
+                "after_or_equal:stay.start"
+            ]
+        },
+        "errors": {
+            "stay.start": [
+                "The Stay field is required."
+            ],
+            "stay.end": [
+                "The Stay field is required."
+            ]
+        }
+    },
+    "time": {
+        "input": {
+            "at": "25:00"
+        },
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i"
+            ]
+        },
+        "errors": {
+            "at": [
+                "The At field must match the format H:i."
+            ]
+        }
+    },
+    "time_limits": {
+        "input": {
+            "at": "08:00"
+        },
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i",
+                "after_or_equal:09:00",
+                "before_or_equal:17:00"
+            ]
+        },
+        "errors": {
+            "at": [
+                "The At field must be a date after or equal to 09:00."
+            ]
+        }
+    },
+    "time_max": {
+        "input": {
+            "at": "18:00"
+        },
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i",
+                "before_or_equal:17:00"
+            ]
+        },
+        "errors": {
+            "at": [
+                "The At field must be a date before or equal to 17:00."
+            ]
+        }
+    },
+    "time_seconds": {
+        "input": {
+            "at": "10:00"
+        },
+        "rules": {
+            "at": [
+                "nullable",
+                "date_format:H:i:s"
+            ]
+        },
+        "errors": {
+            "at": [
+                "The At field must match the format H:i:s."
+            ]
+        }
+    },
+    "color": {
+        "input": {
+            "color": "red"
+        },
+        "rules": {
+            "color": [
+                "nullable",
+                "regex:/^#[0-9a-fA-F]{6}$/"
+            ]
+        },
+        "errors": {
+            "color": [
+                "The Color field format is invalid."
+            ]
+        }
+    },
+    "slider": {
+        "input": {
+            "volume": 50
+        },
+        "rules": {
+            "volume": [
+                "nullable",
+                "numeric",
+                "min:10",
+                "max:20"
+            ]
+        },
+        "errors": {
+            "volume": [
+                "The Volume field must not be greater than 20."
+            ]
+        }
+    },
+    "slider_min": {
+        "input": {
+            "volume": 5
+        },
+        "rules": {
+            "volume": [
+                "nullable",
+                "numeric",
+                "min:10",
+                "max:20"
+            ]
+        },
+        "errors": {
+            "volume": [
+                "The Volume field must be at least 10."
+            ]
+        }
+    },
+    "tags_max": {
+        "input": {
+            "tags": [
+                "a",
+                "a",
+                "long"
+            ]
+        },
+        "rules": {
+            "tags": [
+                "nullable",
+                "array",
+                "max:2"
+            ],
+            "tags.*": [
+                "string",
+                "distinct",
+                "max:3"
+            ]
+        },
+        "errors": {
+            "tags": [
+                "The Tags field must not have more than 2 items."
+            ],
+            "tags.0": [
+                "The Tags field has a duplicate value."
+            ],
+            "tags.1": [
+                "The Tags field has a duplicate value."
+            ],
+            "tags.2": [
+                "The Tags field must not be greater than 3 characters."
+            ]
+        }
+    },
+    "tags_array": {
+        "input": {
+            "tags": "a"
+        },
+        "rules": {
+            "tags": [
+                "nullable",
+                "array"
+            ],
+            "tags.*": [
+                "string",
+                "distinct"
+            ]
+        },
+        "errors": {
+            "tags": [
+                "The Tags field must be an array."
+            ]
+        }
+    },
+    "key_value": {
+        "input": {
+            "metadata": [
+                {
+                    "key": "region",
+                    "value": "EMEA"
+                },
+                {
+                    "key": "Region",
+                    "value": "APAC"
+                },
+                {
+                    "key": "",
+                    "value": "orphan"
+                }
+            ]
+        },
+        "rules": {
+            "metadata": [
+                "nullable",
+                "array"
+            ],
+            "metadata.*": [
+                "array:key,value"
+            ],
+            "metadata.*.key": [
+                "nullable",
+                "string",
+                "required_with:metadata.*.value",
+                "distinct:ignore_case",
+                "max:255"
+            ],
+            "metadata.*.value": [
+                "nullable",
+                "string"
+            ]
+        },
+        "errors": {
+            "metadata.0.key": [
+                "The Invoice metadata key (row 1) is used more than once."
+            ],
+            "metadata.1.key": [
+                "The Invoice metadata key (row 2) is used more than once."
+            ],
+            "metadata.2.key": [
+                "The Invoice metadata key (row 3) field is required when a value is filled in."
+            ]
+        }
+    },
+    "key_value_required": {
+        "input": {
+            "metadata": [
+                {
+                    "key": "",
+                    "value": ""
+                }
+            ]
+        },
+        "rules": {
+            "metadata": [
+                "required",
+                "array",
+                "<closure>"
+            ],
+            "metadata.*": [
+                "array:key,value"
+            ],
+            "metadata.*.key": [
+                "nullable",
+                "string",
+                "required_with:metadata.*.value",
+                "distinct:ignore_case",
+                "max:255"
+            ],
+            "metadata.*.value": [
+                "nullable",
+                "string"
+            ]
+        },
+        "errors": {
+            "metadata": [
+                "The Invoice metadata field needs at least one entry."
+            ]
+        }
+    },
+    "key_value_max": {
+        "input": {
+            "metadata": [
+                {
+                    "key": "a",
+                    "value": "1"
+                },
+                {
+                    "key": "b",
+                    "value": "2"
+                }
+            ]
+        },
+        "rules": {
+            "metadata": [
+                "nullable",
+                "array",
+                "max:1"
+            ],
+            "metadata.*": [
+                "array:key,value"
+            ],
+            "metadata.*.key": [
+                "nullable",
+                "string",
+                "required_with:metadata.*.value",
+                "distinct:ignore_case",
+                "max:255"
+            ],
+            "metadata.*.value": [
+                "nullable",
+                "string"
+            ]
+        },
+        "errors": {
+            "metadata": [
+                "The Metadata field must not have more than 1 items."
+            ]
+        }
+    },
+    "key_value_shape": {
+        "input": {
+            "metadata": [
+                {
+                    "key": "a",
+                    "value": "1",
+                    "extra": "x"
+                }
+            ]
+        },
+        "rules": {
+            "metadata": [
+                "nullable",
+                "array"
+            ],
+            "metadata.*": [
+                "array:key,value"
+            ],
+            "metadata.*.key": [
+                "nullable",
+                "string",
+                "required_with:metadata.*.value",
+                "distinct:ignore_case",
+                "max:255"
+            ],
+            "metadata.*.value": [
+                "nullable",
+                "string"
+            ]
+        },
+        "errors": {
+            "metadata.0": [
+                "The Metadata field must be an array."
+            ]
+        }
+    },
+    "key_value_lengths": {
+        "input": {
+            "metadata": [
+                {
+                    "key": "abc",
+                    "value": "abc"
+                }
+            ]
+        },
+        "rules": {
+            "metadata": [
+                "nullable",
+                "array"
+            ],
+            "metadata.*": [
+                "array:key,value"
+            ],
+            "metadata.*.key": [
+                "nullable",
+                "string",
+                "required_with:metadata.*.value",
+                "distinct:ignore_case",
+                "max:2"
+            ],
+            "metadata.*.value": [
+                "nullable",
+                "string",
+                "max:2"
+            ]
+        },
+        "errors": {
+            "metadata.0.key": [
+                "The Metadata key (row 1) field must not be greater than 2 characters."
+            ],
+            "metadata.0.value": [
+                "The Metadata value (row 1) field must not be greater than 2 characters."
+            ]
+        }
+    },
+    "link_scheme": {
+        "input": {
+            "url": "javascript:alert(1)"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "errors": {
+            "url": [
+                "The Url must use http or https."
+            ]
+        }
+    },
+    "link_invalid": {
+        "input": {
+            "url": "not a url"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "errors": {
+            "url": [
+                "The Url must be a valid URL."
+            ]
+        }
+    },
+    "link_require": {
+        "input": {
+            "url": "example.test"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "errors": {
+            "url": [
+                "The Url must start with https://."
+            ]
+        }
+    },
+    "link_http": {
+        "input": {
+            "url": "http://example.test"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "errors": {
+            "url": [
+                "The Url must use https."
+            ]
+        }
+    },
+    "link_two_schemes": {
+        "input": {
+            "url": "mailto:a@b.c"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "errors": {
+            "url": [
+                "The Url must use https or ftp."
+            ]
+        }
+    },
+    "link_ok": {
+        "input": {
+            "url": "example.test/docs"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "validated": {
+            "url": "example.test/docs"
+        }
+    },
+    "link_mailto": {
+        "input": {
+            "url": "mailto:a@b.c"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "validated": {
+            "url": "mailto:a@b.c"
+        }
+    },
+    "link_structured": {
+        "input": {
+            "cta": {
+                "url": "",
+                "target": "_parent"
+            }
+        },
+        "rules": {
+            "cta": [
+                "required",
+                "array:url,label,target"
+            ],
+            "cta.url": [
+                "required",
+                "string",
+                "max:2048",
+                "<closure>"
+            ],
+            "cta.label": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "cta.target": [
+                "nullable",
+                "in:\"_self\",\"_blank\""
+            ]
+        },
+        "errors": {
+            "cta.url": [
+                "The Cta field is required."
+            ],
+            "cta.target": [
+                "The selected Cta target is invalid."
+            ]
+        }
+    },
+    "link_structured_extra": {
+        "input": {
+            "cta": {
+                "url": "https://a.b",
+                "target": "_blank"
+            }
+        },
+        "rules": {
+            "cta": [
+                "nullable",
+                "array:url,label"
+            ],
+            "cta.url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ],
+            "cta.label": [
+                "nullable",
+                "string",
+                "max:255"
+            ]
+        },
+        "errors": {
+            "cta": [
+                "The Cta field must be an array."
+            ]
+        }
+    },
+    "link_max": {
+        "input": {
+            "url": "https://a.b/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "errors": {
+            "url": [
+                "The Url field must not be greater than 2048 characters."
+            ]
+        }
+    },
+    "slug": {
+        "input": {
+            "slug": "Hello World"
+        },
+        "rules": {
+            "slug": [
+                "nullable",
+                "string",
+                "max:255",
+                "regex:/^[a-z0-9]+(?:\\-[a-z0-9]+)*$/"
+            ]
+        },
+        "errors": {
+            "slug": [
+                "The Slug may only contain lower-case letters, numbers and single dashes."
+            ]
+        }
+    },
+    "slug_underscores": {
+        "input": {
+            "slug": "a-b"
+        },
+        "rules": {
+            "slug": [
+                "nullable",
+                "string",
+                "max:255",
+                "regex:/^[a-z0-9]+(?:_[a-z0-9]+)*$/"
+            ]
+        },
+        "errors": {
+            "slug": [
+                "The Slug may only contain lower-case letters, numbers and single underscores."
+            ]
+        }
+    },
+    "slug_keep_case": {
+        "input": {
+            "slug": "a_b"
+        },
+        "rules": {
+            "slug": [
+                "nullable",
+                "string",
+                "max:255",
+                "regex:/^[A-Za-z0-9]+(?:\\-[A-Za-z0-9]+)*$/"
+            ]
+        },
+        "errors": {
+            "slug": [
+                "The Slug may only contain letters, numbers and single dashes."
+            ]
+        }
+    },
+    "slug_keep_case_underscores": {
+        "input": {
+            "slug": "a-b"
+        },
+        "rules": {
+            "slug": [
+                "nullable",
+                "string",
+                "max:255",
+                "regex:/^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$/"
+            ]
+        },
+        "errors": {
+            "slug": [
+                "The Slug may only contain letters, numbers and single underscores."
+            ]
+        }
+    },
+    "otp_size": {
+        "input": {
+            "code": "12345"
+        },
+        "rules": {
+            "code": [
+                "required",
+                "string",
+                "size:6",
+                "regex:/^[0-9]+$/"
+            ]
+        },
+        "errors": {
+            "code": [
+                "The Code must be 6 characters."
+            ]
+        }
+    },
+    "otp_numeric": {
+        "input": {
+            "code": "12a456"
+        },
+        "rules": {
+            "code": [
+                "nullable",
+                "string",
+                "size:6",
+                "regex:/^[0-9]+$/"
+            ]
+        },
+        "errors": {
+            "code": [
+                "The Code may only contain numbers."
+            ]
+        }
+    },
+    "otp_alpha": {
+        "input": {
+            "code": "ab-1"
+        },
+        "rules": {
+            "code": [
+                "nullable",
+                "string",
+                "size:4",
+                "regex:/^[A-Za-z0-9]+$/"
+            ]
+        },
+        "errors": {
+            "code": [
+                "The Code may only contain letters and numbers."
+            ]
+        }
+    },
+    "otp_ok": {
+        "input": {
+            "code": "ab12"
+        },
+        "rules": {
+            "code": [
+                "nullable",
+                "string",
+                "size:4",
+                "regex:/^[A-Za-z0-9]+$/"
+            ]
+        },
+        "validated": {
+            "code": "AB12"
+        }
+    },
+    "composer_required": {
+        "input": {
+            "reply": {
+                "message": ""
+            }
+        },
+        "rules": {
+            "reply": [
+                "required",
+                "array:message,attachments",
+                "<closure>"
+            ],
+            "reply.message": [
+                "nullable",
+                "string"
+            ],
+            "reply.attachments": [
+                "prohibited"
+            ]
+        },
+        "errors": {
+            "reply": [
+                "Write a message or attach a file."
+            ]
+        }
+    },
+    "composer_max": {
+        "input": {
+            "reply": {
+                "message": "abcd"
+            }
+        },
+        "rules": {
+            "reply": [
+                "nullable",
+                "array:message,attachments",
+                null
+            ],
+            "reply.message": [
+                "nullable",
+                "string",
+                "max:3"
+            ],
+            "reply.attachments": [
+                "prohibited"
+            ]
+        },
+        "errors": {
+            "reply.message": [
+                "The Reply field must not be greater than 3 characters."
+            ]
+        }
+    },
+    "composer_trim": {
+        "input": {
+            "reply": {
+                "message": "  Hi  "
+            }
+        },
+        "rules": {
+            "reply": [
+                "nullable",
+                "array:message,attachments",
+                null
+            ],
+            "reply.message": [
+                "nullable",
+                "string"
+            ],
+            "reply.attachments": [
+                "prohibited"
+            ]
+        },
+        "validated": {
+            "reply": {
+                "message": "Hi",
+                "attachments": []
+            }
+        }
+    },
+    "composer_prohibited": {
+        "input": {
+            "reply": {
+                "message": "x",
+                "attachments": [
+                    "a"
+                ]
+            }
+        },
+        "rules": {
+            "reply": [
+                "nullable",
+                "array:message,attachments",
+                null
+            ],
+            "reply.message": [
+                "nullable",
+                "string"
+            ],
+            "reply.attachments": [
+                "prohibited"
+            ]
+        },
+        "errors": {
+            "reply.attachments": [
+                "The Reply attachments field is prohibited."
+            ]
+        }
+    },
+    "composer_shape": {
+        "input": {
+            "reply": {
+                "message": "x",
+                "other": 1
+            }
+        },
+        "rules": {
+            "reply": [
+                "nullable",
+                "array:message,attachments",
+                null
+            ],
+            "reply.message": [
+                "nullable",
+                "string"
+            ],
+            "reply.attachments": [
+                "prohibited"
+            ]
+        },
+        "errors": {
+            "reply": [
+                "The Reply field must be an array."
+            ]
+        }
+    },
+    "file": {
+        "input": [],
+        "rules": {
+            "avatar": [
+                "required",
+                "file"
+            ]
+        },
+        "errors": {
+            "avatar": [
+                "The Avatar field is required."
+            ]
+        }
+    },
+    "file_not_file": {
+        "input": {
+            "avatar": "x"
+        },
+        "rules": {
+            "avatar": [
+                "nullable",
+                "image"
+            ]
+        },
+        "errors": {
+            "avatar": [
+                "The Avatar field must be an image."
+            ]
+        }
+    },
+    "files_max": {
+        "input": {
+            "docs": [
+                "a",
+                "b"
+            ]
+        },
+        "rules": {
+            "docs": [
+                "nullable",
+                "array",
+                "max:1"
+            ],
+            "docs.*": [
+                "file"
+            ]
+        },
+        "errors": {
+            "docs": [
+                "The Docs field must not have more than 1 items."
+            ],
+            "docs.0": [
+                "The Docs field must be a file."
+            ],
+            "docs.1": [
+                "The Docs field must be a file."
+            ]
+        }
+    },
+    "blocks": {
+        "input": {
+            "body": [
+                {
+                    "type": "section",
+                    "data": {
+                        "heading": "Intro"
+                    }
+                },
+                {
+                    "type": "section",
+                    "data": {
+                        "heading": ""
+                    }
+                },
+                {
+                    "type": "quote",
+                    "data": {
+                        "text": "",
+                        "source": "person",
+                        "author": ""
+                    }
+                },
+                {
+                    "type": "video",
+                    "data": []
+                },
+                {
+                    "type": "section",
+                    "data": {
+                        "heading": "x"
+                    },
+                    "extra": 1
+                },
+                "nope"
+            ]
+        },
+        "rules": {
+            "body": [
+                "nullable",
+                "array"
+            ],
+            "body.*": [
+                "array:type,data"
+            ],
+            "body.*.type": [
+                "required",
+                "string",
+                "in:\"section\",\"quote\""
+            ],
+            "body.*.data": [
+                "nullable",
+                "array"
+            ],
+            "body.0.data.heading": [
+                "required",
+                "string"
+            ],
+            "body.1.data.heading": [
+                "required",
+                "string"
+            ],
+            "body.2.data.text": [
+                "required",
+                "string"
+            ],
+            "body.2.data.source": [
+                "nullable",
+                "in:\"person\",\"book\""
+            ],
+            "body.2.data.author": [
+                "required",
+                "string"
+            ],
+            "body.4.data.heading": [
+                "required",
+                "string"
+            ]
+        },
+        "errors": {
+            "body.1.data.heading": [
+                "The Heading (Section 2) field is required."
+            ],
+            "body.2.data.text": [
+                "The Text (Quote 3) field is required."
+            ],
+            "body.2.data.author": [
+                "The Author (Quote 3) field is required."
+            ],
+            "body.5": [
+                "The Body field must be an array."
+            ],
+            "body.4": [
+                "The Body field must be an array."
+            ],
+            "body.3.type": [
+                "The selected Body block type is invalid."
+            ],
+            "body.5.type": [
+                "The Body block type field is required."
+            ]
+        }
+    },
+    "blocks_min": {
+        "input": {
+            "body": [
+                {
+                    "type": "section",
+                    "data": []
+                }
+            ]
+        },
+        "rules": {
+            "body": [
+                "required",
+                "array",
+                "min:2"
+            ],
+            "body.*": [
+                "array:type,data"
+            ],
+            "body.*.type": [
+                "required",
+                "string",
+                "in:\"section\""
+            ],
+            "body.*.data": [
+                "nullable",
+                "array"
+            ]
+        },
+        "errors": {
+            "body": [
+                "The Body field must have at least 2 items."
+            ]
+        }
+    },
+    "blocks_max": {
+        "input": {
+            "body": [
+                {
+                    "type": "section"
+                },
+                {
+                    "type": "section"
+                }
+            ]
+        },
+        "rules": {
+            "body": [
+                "nullable",
+                "array",
+                "max:1"
+            ],
+            "body.*": [
+                "array:type,data"
+            ],
+            "body.*.type": [
+                "required",
+                "string",
+                "in:\"section\""
+            ],
+            "body.*.data": [
+                "nullable",
+                "array"
+            ]
+        },
+        "errors": {
+            "body": [
+                "The Body field must not have more than 1 items."
+            ]
+        }
+    },
+    "blocks_validated": {
+        "input": {
+            "body": [
+                {
+                    "type": "quote",
+                    "data": {
+                        "text": "Forms",
+                        "source": "book",
+                        "author": "",
+                        "meta": [
+                            {
+                                "key": "page",
+                                "value": "12"
+                            },
+                            {
+                                "key": "",
+                                "value": ""
+                            }
+                        ],
+                        "injected": "dropped"
+                    }
+                },
+                {
+                    "type": "section",
+                    "data": {
+                        "heading": "Intro",
+                        "summary": null
+                    }
+                }
+            ]
+        },
+        "rules": {
+            "body": [
+                "nullable",
+                "array"
+            ],
+            "body.*": [
+                "array:type,data"
+            ],
+            "body.*.type": [
+                "required",
+                "string",
+                "in:\"quote\",\"section\""
+            ],
+            "body.*.data": [
+                "nullable",
+                "array"
+            ],
+            "body.0.data.text": [
+                "required",
+                "string"
+            ],
+            "body.0.data.source": [
+                "nullable",
+                "in:\"person\",\"book\""
+            ],
+            "body.0.data.meta": [
+                "nullable",
+                "array"
+            ],
+            "body.0.data.meta.*": [
+                "array:key,value"
+            ],
+            "body.0.data.meta.*.key": [
+                "nullable",
+                "string",
+                "required_with:body.0.data.meta.*.value",
+                "distinct:ignore_case",
+                "max:255"
+            ],
+            "body.0.data.meta.*.value": [
+                "nullable",
+                "string"
+            ],
+            "body.1.data.heading": [
+                "nullable",
+                "string"
+            ],
+            "body.1.data.summary": [
+                "nullable",
+                "string"
+            ]
+        },
+        "validated": {
+            "body": [
+                {
+                    "type": "quote",
+                    "data": {
+                        "text": "Forms",
+                        "source": "book",
+                        "meta": {
+                            "page": "12"
+                        }
+                    }
+                },
+                {
+                    "type": "section",
+                    "data": {
+                        "heading": "Intro",
+                        "summary": null
+                    }
+                }
+            ]
+        }
+    },
+    "repeater": {
+        "input": {
+            "links": [
+                {
+                    "label": "Docs",
+                    "url": "nope"
+                },
+                {
+                    "label": ""
+                }
+            ]
+        },
+        "rules": {
+            "links": [
+                "nullable",
+                "array",
+                "min:1"
+            ],
+            "links.*": [
+                "array"
+            ],
+            "links.0.label": [
+                "required",
+                "string"
+            ],
+            "links.0.url": [
+                "nullable",
+                "string",
+                "url"
+            ],
+            "links.1.label": [
+                "required",
+                "string"
+            ],
+            "links.1.url": [
+                "nullable",
+                "string",
+                "url"
+            ]
+        },
+        "errors": {
+            "links.0.url": [
+                "The Url (Link 1) field must be a valid URL."
+            ],
+            "links.1.label": [
+                "The Label (Link 2) field is required."
+            ]
+        }
+    },
+    "repeater_validated": {
+        "input": {
+            "links": [
+                {
+                    "label": "Docs",
+                    "url": "https://erag.in",
+                    "extra": "x"
+                }
+            ]
+        },
+        "rules": {
+            "links": [
+                "nullable",
+                "array"
+            ],
+            "links.*": [
+                "array"
+            ],
+            "links.0.label": [
+                "required",
+                "string"
+            ],
+            "links.0.url": [
+                "nullable",
+                "string",
+                "url"
+            ]
+        },
+        "validated": {
+            "links": [
+                {
+                    "label": "Docs",
+                    "url": "https://erag.in"
+                }
+            ]
+        }
+    },
+    "repeater_default_label": {
+        "input": {
+            "links": [
+                {
+                    "label": ""
+                }
+            ]
+        },
+        "rules": {
+            "links": [
+                "nullable",
+                "array"
+            ],
+            "links.*": [
+                "array"
+            ],
+            "links.0.label": [
+                "required",
+                "string"
+            ]
+        },
+        "errors": {
+            "links.0.label": [
+                "The Label (Item 1) field is required."
+            ]
+        }
+    },
+    "intent": {
+        "input": {
+            "title": "Hi",
+            "intent": "delete"
+        },
+        "rules": {
+            "title": [
+                "nullable",
+                "string"
+            ],
+            "intent": [
+                "nullable",
+                "string",
+                "in:\"draft\",\"publish\""
+            ]
+        },
+        "errors": {
+            "intent": [
+                "The selected intent is invalid."
+            ]
+        }
+    },
+    "intent_ok": {
+        "input": {
+            "title": "Hi",
+            "intent": "draft"
+        },
+        "rules": {
+            "title": [
+                "nullable",
+                "string"
+            ],
+            "intent": [
+                "nullable",
+                "string",
+                "in:\"draft\""
+            ]
+        },
+        "validated": {
+            "title": "Hi",
+            "intent": "draft"
+        }
+    },
+    "custom_rules": {
+        "input": {
+            "code": "a1"
+        },
+        "rules": {
+            "code": [
+                "nullable",
+                "string",
+                "alpha",
+                "size:3",
+                "uppercase"
+            ]
+        },
+        "errors": {
+            "code": [
+                "The Code field must only contain letters.",
+                "The Code field must be 3 characters.",
+                "The Code field must be uppercase."
+            ]
+        }
+    },
+    "nested_name": {
+        "input": {
+            "address": {
+                "zip": "1"
+            }
+        },
+        "rules": {
+            "address.city": [
+                "required",
+                "string"
+            ],
+            "address.zip": [
+                "nullable",
+                "string"
+            ]
+        },
+        "errors": {
+            "address.city": [
+                "The City field is required."
+            ]
+        }
+    },
+    "hidden_field": {
+        "input": {
+            "user_id": "abc"
+        },
+        "rules": {
+            "user_id": [
+                "nullable",
+                "integer"
+            ]
+        },
+        "errors": {
+            "user_id": [
+                "The User id field must be an integer."
+            ]
+        }
+    },
+    "visible_contains": {
+        "input": {
+            "tags": [
+                "b"
+            ]
+        },
+        "rules": {
+            "tags": [
+                "nullable",
+                "array"
+            ],
+            "tags.*": [
+                "in:\"a\",\"b\",\"c\""
+            ],
+            "reason": [
+                "required",
+                "string"
+            ]
+        },
+        "errors": {
+            "reason": [
+                "The Reason field is required."
+            ]
+        }
+    },
+    "unknown_dropped": {
+        "input": {
+            "name": "Amit",
+            "is_admin": true
+        },
+        "rules": {
+            "name": [
+                "nullable",
+                "string"
+            ]
+        },
+        "validated": {
+            "name": "Amit"
+        }
+    },
+    "nullable_missing": {
+        "input": [],
+        "rules": {
+            "name": [
+                "nullable",
+                "string"
+            ],
+            "bio": [
+                "nullable",
+                "string"
+            ],
+            "plan": [
+                "nullable",
+                "in:\"a\""
+            ]
+        },
+        "validated": []
+    }
+}

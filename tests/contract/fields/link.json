@@ -1,0 +1,271 @@
+{
+    "default": {
+        "schema": {
+            "component": "Link",
+            "name": "url",
+            "label": "Url",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "structured": false,
+            "withLabel": false,
+            "withTarget": false,
+            "requireScheme": false,
+            "allowedSchemes": [
+                "http",
+                "https"
+            ],
+            "labelPlaceholder": null
+        },
+        "initialValue": "",
+        "rules": {
+            "url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "attributes": {
+            "url": "Url",
+            "url.*": "Url",
+            "url.url": "Url",
+            "url.label": "Url text",
+            "url.target": "Url target"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Link",
+            "name": "cta",
+            "label": "Cta",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "url": "",
+                "label": "",
+                "target": ""
+            },
+            "structured": true,
+            "withLabel": true,
+            "withTarget": true,
+            "requireScheme": true,
+            "allowedSchemes": [
+                "https",
+                "mailto"
+            ],
+            "labelPlaceholder": "Link text"
+        },
+        "initialValue": {
+            "url": "",
+            "label": "",
+            "target": ""
+        },
+        "rules": {
+            "cta": [
+                "required",
+                "array:url,label,target"
+            ],
+            "cta.url": [
+                "required",
+                "string",
+                "max:2048",
+                "<closure>"
+            ],
+            "cta.label": [
+                "nullable",
+                "string",
+                "max:255"
+            ],
+            "cta.target": [
+                "nullable",
+                "in:\"_self\",\"_blank\""
+            ]
+        },
+        "attributes": {
+            "cta": "Cta",
+            "cta.*": "Cta",
+            "cta.url": "Cta",
+            "cta.label": "Cta text",
+            "cta.target": "Cta target"
+        },
+        "messages": []
+    },
+    "structured": {
+        "schema": {
+            "component": "Link",
+            "name": "cta",
+            "label": "Cta",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "url": ""
+            },
+            "structured": true,
+            "withLabel": false,
+            "withTarget": false,
+            "requireScheme": false,
+            "allowedSchemes": [
+                "http",
+                "https"
+            ],
+            "labelPlaceholder": null
+        },
+        "initialValue": {
+            "url": ""
+        },
+        "rules": {
+            "cta": [
+                "nullable",
+                "array:url"
+            ],
+            "cta.url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "attributes": {
+            "cta": "Cta",
+            "cta.*": "Cta",
+            "cta.url": "Cta",
+            "cta.label": "Cta text",
+            "cta.target": "Cta target"
+        },
+        "messages": []
+    },
+    "label_only": {
+        "schema": {
+            "component": "Link",
+            "name": "cta",
+            "label": "Cta",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "url": "",
+                "label": ""
+            },
+            "structured": true,
+            "withLabel": true,
+            "withTarget": false,
+            "requireScheme": false,
+            "allowedSchemes": [
+                "http",
+                "https"
+            ],
+            "labelPlaceholder": null
+        },
+        "initialValue": {
+            "url": "",
+            "label": ""
+        },
+        "rules": {
+            "cta": [
+                "nullable",
+                "array:url,label"
+            ],
+            "cta.url": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ],
+            "cta.label": [
+                "nullable",
+                "string",
+                "max:255"
+            ]
+        },
+        "attributes": {
+            "cta": "Cta",
+            "cta.*": "Cta",
+            "cta.url": "Cta",
+            "cta.label": "Cta text",
+            "cta.target": "Cta target"
+        },
+        "messages": []
+    },
+    "plain": {
+        "schema": {
+            "component": "Link",
+            "name": "cta",
+            "label": "Cta",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "structured": false,
+            "withLabel": false,
+            "withTarget": false,
+            "requireScheme": false,
+            "allowedSchemes": [
+                "http",
+                "https"
+            ],
+            "labelPlaceholder": null
+        },
+        "initialValue": "",
+        "rules": {
+            "cta": [
+                "nullable",
+                "string",
+                "max:2048",
+                "<closure>"
+            ]
+        },
+        "attributes": {
+            "cta": "Cta",
+            "cta.*": "Cta",
+            "cta.url": "Cta",
+            "cta.label": "Cta text",
+            "cta.target": "Cta target"
+        },
+        "messages": []
+    }
+}

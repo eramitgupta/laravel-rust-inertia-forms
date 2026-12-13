@@ -1,0 +1,4 @@
+{
+    "action": "http://localhost/contacts/5",
+    "method": "put"
+}

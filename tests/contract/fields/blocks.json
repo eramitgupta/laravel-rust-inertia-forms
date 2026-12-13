@@ -1,0 +1,362 @@
+{
+    "default": {
+        "schema": {
+            "component": "Blocks",
+            "name": "body",
+            "label": "Body",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "blocks": [
+                {
+                    "name": "section",
+                    "label": "Section",
+                    "description": null,
+                    "icon": "S",
+                    "columns": 1,
+                    "titleFrom": null,
+                    "fields": [
+                        {
+                            "component": "TextInput",
+                            "name": "heading",
+                            "label": "Heading",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "type": "text",
+                            "minLength": null,
+                            "maxLength": null,
+                            "min": null,
+                            "max": null,
+                            "step": null,
+                            "prefix": null,
+                            "suffix": null,
+                            "autocomplete": null
+                        }
+                    ],
+                    "defaults": {
+                        "heading": ""
+                    }
+                }
+            ],
+            "addActionLabel": null,
+            "reorderable": true,
+            "addable": true,
+            "deletable": true,
+            "collapsible": true,
+            "collapsed": false,
+            "minItems": null,
+            "maxItems": null
+        },
+        "initialValue": [],
+        "rules": {
+            "body": [
+                "nullable",
+                "array"
+            ],
+            "body.*": [
+                "array:type,data"
+            ],
+            "body.*.type": [
+                "required",
+                "string",
+                "in:\"section\""
+            ],
+            "body.*.data": [
+                "nullable",
+                "array"
+            ]
+        },
+        "attributes": {
+            "body": "Body",
+            "body.*": "Body"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "Blocks",
+            "name": "body",
+            "label": "Body outline",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "blocks": [
+                {
+                    "name": "section",
+                    "label": "Section",
+                    "description": "Heading with notes",
+                    "icon": "S",
+                    "columns": 2,
+                    "titleFrom": "heading",
+                    "fields": [
+                        {
+                            "component": "TextInput",
+                            "name": "heading",
+                            "label": "Heading",
+                            "help": null,
+                            "placeholder": null,
+                            "required": true,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "type": "text",
+                            "minLength": null,
+                            "maxLength": 80,
+                            "min": null,
+                            "max": null,
+                            "step": null,
+                            "prefix": null,
+                            "suffix": null,
+                            "autocomplete": null
+                        },
+                        {
+                            "component": "Textarea",
+                            "name": "summary",
+                            "label": "Summary",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "rows": 3,
+                            "autoResize": false,
+                            "minLength": null,
+                            "maxLength": null,
+                            "showCharacterCount": false
+                        }
+                    ],
+                    "defaults": {
+                        "heading": "",
+                        "summary": ""
+                    }
+                },
+                {
+                    "name": "quote",
+                    "label": "Quote",
+                    "description": "Pull quote",
+                    "icon": "Q",
+                    "columns": 6,
+                    "titleFrom": null,
+                    "fields": [
+                        {
+                            "component": "Textarea",
+                            "name": "text",
+                            "label": "Text",
+                            "help": null,
+                            "placeholder": null,
+                            "required": true,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "rows": 3,
+                            "autoResize": false,
+                            "minLength": null,
+                            "maxLength": null,
+                            "showCharacterCount": false
+                        },
+                        {
+                            "component": "Radio",
+                            "name": "source",
+                            "label": "Source",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": null,
+                            "options": [
+                                {
+                                    "value": "person",
+                                    "label": "Person",
+                                    "description": null,
+                                    "disabled": false
+                                },
+                                {
+                                    "value": "book",
+                                    "label": "Book",
+                                    "description": null,
+                                    "disabled": false
+                                }
+                            ],
+                            "inline": false,
+                            "columns": null,
+                            "buttons": false
+                        },
+                        {
+                            "component": "TextInput",
+                            "name": "author",
+                            "label": "Author",
+                            "help": null,
+                            "placeholder": null,
+                            "required": true,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": [
+                                {
+                                    "field": "source",
+                                    "operator": "=",
+                                    "value": "person",
+                                    "negate": false
+                                }
+                            ],
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "type": "text",
+                            "minLength": null,
+                            "maxLength": null,
+                            "min": null,
+                            "max": null,
+                            "step": null,
+                            "prefix": null,
+                            "suffix": null,
+                            "autocomplete": null
+                        },
+                        {
+                            "component": "KeyValue",
+                            "name": "meta",
+                            "label": "Meta",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": null,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": [],
+                            "keyLabel": null,
+                            "valueLabel": null,
+                            "keyPlaceholder": null,
+                            "valuePlaceholder": null,
+                            "addActionLabel": null,
+                            "reorderable": true,
+                            "addable": true,
+                            "deletable": true,
+                            "editableKeys": true,
+                            "maxItems": null
+                        },
+                        {
+                            "component": "Heading",
+                            "name": "_display_1",
+                            "label": "Display 1",
+                            "help": null,
+                            "placeholder": null,
+                            "required": false,
+                            "disabled": false,
+                            "readonly": false,
+                            "autofocus": false,
+                            "columnSpan": 12,
+                            "class": null,
+                            "visibility": null,
+                            "clearWhenHidden": false,
+                            "clearable": false,
+                            "emptyValue": "",
+                            "text": "Notes",
+                            "level": 3
+                        }
+                    ],
+                    "defaults": {
+                        "text": "",
+                        "source": "person",
+                        "author": "",
+                        "meta": []
+                    }
+                }
+            ],
+            "addActionLabel": "Add content block",
+            "reorderable": false,
+            "addable": false,
+            "deletable": false,
+            "collapsible": false,
+            "collapsed": true,
+            "minItems": 1,
+            "maxItems": 3
+        },
+        "initialValue": [],
+        "rules": {
+            "body": [
+                "required",
+                "array",
+                "min:1",
+                "max:3"
+            ],
+            "body.*": [
+                "array:type,data"
+            ],
+            "body.*.type": [
+                "required",
+                "string",
+                "in:\"section\",\"quote\""
+            ],
+            "body.*.data": [
+                "nullable",
+                "array"
+            ]
+        },
+        "attributes": {
+            "body": "Body outline",
+            "body.*": "Body outline"
+        },
+        "messages": []
+    }
+}

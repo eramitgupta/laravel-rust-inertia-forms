@@ -1,0 +1,225 @@
+{
+    "default": {
+        "schema": {
+            "component": "DatePicker",
+            "name": "starts_at",
+            "label": "Starts at",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "withTime": false,
+            "range": false,
+            "months": 1,
+            "firstDayOfWeek": 0,
+            "minDate": null,
+            "maxDate": null
+        },
+        "initialValue": "",
+        "rules": {
+            "starts_at": [
+                "nullable",
+                "date"
+            ]
+        },
+        "attributes": {
+            "starts_at": "Starts at",
+            "starts_at.*": "Starts at"
+        },
+        "messages": []
+    },
+    "with_time": {
+        "schema": {
+            "component": "DatePicker",
+            "name": "starts_at",
+            "label": "Starts at",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "withTime": true,
+            "range": false,
+            "months": 1,
+            "firstDayOfWeek": 0,
+            "minDate": "2026-01-01T09:30",
+            "maxDate": "2026-12-31T18:00"
+        },
+        "initialValue": "",
+        "rules": {
+            "starts_at": [
+                "nullable",
+                "date",
+                "after_or_equal:2026-01-01T09:30",
+                "before_or_equal:2026-12-31T18:00"
+            ]
+        },
+        "attributes": {
+            "starts_at": "Starts at",
+            "starts_at.*": "Starts at"
+        },
+        "messages": []
+    },
+    "range": {
+        "schema": {
+            "component": "DatePicker",
+            "name": "stay",
+            "label": "Stay",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "start": "",
+                "end": ""
+            },
+            "withTime": false,
+            "range": true,
+            "months": 2,
+            "firstDayOfWeek": 1,
+            "minDate": null,
+            "maxDate": null
+        },
+        "initialValue": {
+            "start": "",
+            "end": ""
+        },
+        "rules": {
+            "stay": [
+                "required",
+                "array"
+            ],
+            "stay.start": [
+                "required",
+                "date"
+            ],
+            "stay.end": [
+                "required",
+                "nullable",
+                "date",
+                "after_or_equal:stay.start"
+            ]
+        },
+        "attributes": {
+            "stay": "Stay",
+            "stay.*": "Stay"
+        },
+        "messages": []
+    },
+    "range_optional": {
+        "schema": {
+            "component": "DatePicker",
+            "name": "stay",
+            "label": "Stay",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": {
+                "start": "",
+                "end": ""
+            },
+            "withTime": false,
+            "range": true,
+            "months": 1,
+            "firstDayOfWeek": 0,
+            "minDate": "2026-01-01",
+            "maxDate": null
+        },
+        "initialValue": {
+            "start": "",
+            "end": ""
+        },
+        "rules": {
+            "stay": [
+                "nullable",
+                "array"
+            ],
+            "stay.start": [
+                "nullable",
+                "date",
+                "after_or_equal:2026-01-01"
+            ],
+            "stay.end": [
+                "required_with:stay.start",
+                "nullable",
+                "date",
+                "after_or_equal:2026-01-01",
+                "after_or_equal:stay.start"
+            ]
+        },
+        "attributes": {
+            "stay": "Stay",
+            "stay.*": "Stay"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "DatePicker",
+            "name": "day",
+            "label": "Day",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": "",
+            "withTime": false,
+            "range": false,
+            "months": 2,
+            "firstDayOfWeek": 6,
+            "minDate": "2026-01-01",
+            "maxDate": "2026-12-31"
+        },
+        "initialValue": "2026-05-01",
+        "rules": {
+            "day": [
+                "nullable",
+                "date",
+                "after_or_equal:2026-01-01",
+                "before_or_equal:2026-12-31"
+            ]
+        },
+        "attributes": {
+            "day": "Day",
+            "day.*": "Day"
+        },
+        "messages": []
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "default": {
+        "schema": {
+            "component": "TagsInput",
+            "name": "tags",
+            "label": "Tags",
+            "help": null,
+            "placeholder": null,
+            "required": false,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "suggestions": [],
+            "maxTags": null,
+            "maxTagLength": null,
+            "reorderable": true
+        },
+        "initialValue": [],
+        "rules": {
+            "tags": [
+                "nullable",
+                "array"
+            ],
+            "tags.*": [
+                "string",
+                "distinct"
+            ]
+        },
+        "attributes": {
+            "tags": "Tags",
+            "tags.*": "Tags"
+        },
+        "messages": []
+    },
+    "full": {
+        "schema": {
+            "component": "TagsInput",
+            "name": "tags",
+            "label": "Tags",
+            "help": null,
+            "placeholder": null,
+            "required": true,
+            "disabled": false,
+            "readonly": false,
+            "autofocus": false,
+            "columnSpan": null,
+            "class": null,
+            "visibility": null,
+            "clearWhenHidden": false,
+            "clearable": false,
+            "emptyValue": [],
+            "suggestions": [
+                "a",
+                "2"
+            ],
+            "maxTags": 5,
+            "maxTagLength": 10,
+            "reorderable": false
+        },
+        "initialValue": [
+            "x",
+            "y"
+        ],
+        "rules": {
+            "tags": [
+                "required",
+                "array",
+                "max:5"
+            ],
+            "tags.*": [
+                "string",
+                "distinct",
+                "max:10"
+            ]
+        },
+        "attributes": {
+            "tags": "Tags",
+            "tags.*": "Tags"
+        },
+        "messages": []
+    }
+}
