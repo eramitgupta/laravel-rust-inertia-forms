@@ -48,6 +48,36 @@ use crate::validation::{FieldRules, PendingRules, Scope, Submission};
 /// }
 /// ```
 pub trait Form: Send + Sync + 'static {
+    /// The form's key: a short name, such as `onboarding`, that the remote select search and the
+    /// wizard step check find the form by. The form's token holds only this key, so renaming or
+    /// moving the struct keeps its token working. Keep the key when you rename the form.
+    ///
+    /// A form with a wizard or a remote select needs a key, unique among the forms you register
+    /// with [`InertiaFormsServiceProvider::form`](crate::InertiaFormsServiceProvider::form): the
+    /// application fails to boot when a registered form has no key or shares one. Other forms
+    /// don't need one.
+    ///
+    /// ```
+    /// # use erag_inertia_forms::fields;
+    /// # use erag_inertia_forms::fields::TextInput;
+    /// # use erag_inertia_forms::prelude::*;
+    /// #[derive(Default)]
+    /// struct OnboardingForm;
+    ///
+    /// impl Form for OnboardingForm {
+    ///     const KEY: &str = "onboarding";
+    ///
+    ///     fn fields(&self) -> Vec<Item> {
+    ///         fields![TextInput::make("name").required()]
+    ///     }
+    ///
+    ///     fn settings(&self) -> Settings {
+    ///         Settings::new().url("/onboarding").wizard(true)
+    ///     }
+    /// }
+    /// ```
+    const KEY: &'static str = "";
+
     /// The fields and fieldsets, in order. Fields outside a fieldset are grouped into fieldsets
     /// without a legend. Build the list with [`fields!`](crate::fields!).
     fn fields(&self) -> Vec<Item>;
@@ -340,7 +370,9 @@ macro_rules! setting_methods {
         }
 
         /// Shows one fieldset at a time as a step, with Back and Continue buttons. Continue
-        /// checks the step's fields on the server before moving on.
+        /// checks the step's fields on the server before moving on, so give the form a
+        /// [`KEY`](Form::KEY) and register it with
+        /// [`InertiaFormsServiceProvider::form`](crate::InertiaFormsServiceProvider::form).
         #[must_use]
         pub fn wizard(mut self, wizard: bool) -> Self {
             self.settings_mut().wizard = wizard;
@@ -486,12 +518,12 @@ impl<F: Form> FormInstance<F> {
         data::map_or_empty_list(self.initial_data(&self.fieldsets()))
     }
 
-    /// The encrypted name of the form, which lets the remote search and wizard endpoints build
-    /// it again.
+    /// The form's [`KEY`](Form::KEY), encrypted, which lets the remote search and wizard
+    /// endpoints build the form again.
     ///
     /// # Errors
     ///
-    /// Fails when the application has no valid encryption key.
+    /// Fails when the form has no key, or when the application has no valid encryption key.
     pub fn token(&self) -> laravel::Result<String> {
         FormContext::of::<F>().token()
     }
@@ -503,7 +535,8 @@ impl<F: Form> FormInstance<F> {
     ///
     /// Fails when the form isn't authorized and [`Config::throw_on_unauthorized`] is on, when the
     /// action's route can't be built, when a remote select's callback fails, when a wizard or
-    /// remote select needs a token and the application has no valid encryption key, or when the
+    /// remote select needs a token and the form has no [`KEY`](Form::KEY) or the application has
+    /// no valid encryption key, or when the
     /// form uses an icon of [`Config::icons`] whose markup isn't plain SVG shapes
     /// ([`InvalidIcon`](crate::InvalidIcon)).
     pub async fn to_props(&self, request: &Request) -> laravel::Result<Value> {
@@ -800,6 +833,7 @@ impl<F> fmt::Debug for FormInstance<F> {
 #[derive(Debug)]
 pub struct FormContext {
     form: &'static str,
+    key: &'static str,
     token: OnceLock<String>,
 }
 
@@ -807,20 +841,29 @@ impl FormContext {
     fn of<F: Form>() -> Self {
         Self {
             form: type_name::<F>(),
+            key: F::KEY,
             token: OnceLock::new(),
         }
     }
 
-    /// The encrypted name of the form, which lets the package's endpoints build it again.
+    /// The form's [`KEY`](Form::KEY), encrypted, which lets the package's endpoints build the
+    /// form again.
     ///
     /// # Errors
     ///
-    /// Fails when the application has no valid encryption key.
+    /// Fails when the form has no key, or when the application has no valid encryption key.
     pub fn token(&self) -> laravel::Result<String> {
         if let Some(token) = self.token.get() {
             return Ok(token.clone());
         }
-        let token = laravel::crypt::encrypt_string(self.form)?;
+        if self.key.is_empty() {
+            return Err(laravel::Error::msg(format!(
+                "`{}` has a wizard or a remote select but no key: add `const KEY: &str = \"…\";` to its \
+                 `impl Form`, and register it with `InertiaFormsServiceProvider::form`.",
+                self.form
+            )));
+        }
+        let token = laravel::crypt::encrypt_string(self.key)?;
         Ok(self.token.get_or_init(|| token).clone())
     }
 

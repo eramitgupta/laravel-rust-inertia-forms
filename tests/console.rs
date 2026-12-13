@@ -119,7 +119,9 @@ async fn make_form_writes_a_form_from_the_stub(app: Application) {
     assert!(printed(&result).contains("InertiaFormsServiceProvider::new().form::<CreateUserForm>()"));
     assert_eq!(
         read("src/forms/create_user_form.rs"),
-        include_str!("../stubs/form.rs").replace("DummyForm", "CreateUserForm")
+        include_str!("../stubs/form.rs")
+            .replace("DummyForm", "CreateUserForm")
+            .replace("dummy_form", "create_user_form")
     );
     assert_eq!(read("src/forms/mod.rs"), "pub mod create_user_form;\n");
 }
@@ -136,6 +138,7 @@ async fn make_form_names_the_form_and_adds_it_to_the_forms_module(app: Applicati
     assert!(!printed(&result).contains("pub mod forms;"));
     assert!(read("src/forms/invoice_form.rs").contains("pub struct InvoiceForm;"));
     assert!(read("src/forms/invoice_form.rs").contains("impl Form for InvoiceForm {"));
+    assert!(read("src/forms/invoice_form.rs").contains(r#"const KEY: &str = "invoice_form";"#));
     assert_eq!(
         read("src/forms/mod.rs"),
         "pub mod contact_form;\npub mod invoice_form;\n"
@@ -166,6 +169,7 @@ async fn make_form_rejects_names_that_cant_name_a_type(app: Application) {
 fn the_form_stub_is_a_working_form() {
     let form = form_stub::DummyForm::make();
 
+    assert_eq!(form_stub::DummyForm::KEY, "dummy_form");
     assert_eq!(form.data(), json!({"name": ""}));
     assert_eq!(form.rules(&form.data()).names("name"), Some(vec!["required", "string"]));
 }

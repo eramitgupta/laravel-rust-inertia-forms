@@ -37,6 +37,8 @@ impl Choice for Plan {
 pub struct ContactForm;
 
 impl Form for ContactForm {
+    const KEY: &str = "contact";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             TextInput::make("name").required().max_length(50),
@@ -97,6 +99,8 @@ fn author_option(author: &Author) -> SelectOption {
 pub struct AuthorForm;
 
 impl Form for AuthorForm {
+    const KEY: &str = "author";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Select::make("author_id")
@@ -134,6 +138,8 @@ impl Form for AuthorForm {
 pub struct ForbiddenAuthorForm;
 
 impl Form for ForbiddenAuthorForm {
+    const KEY: &str = "forbidden-author";
+
     fn fields(&self) -> Vec<Item> {
         AuthorForm.fields()
     }
@@ -159,6 +165,8 @@ fn id_text(id: &Value) -> String {
 pub struct OnboardingForm;
 
 impl Form for OnboardingForm {
+    const KEY: &str = "onboarding";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Fieldset::make("Account")

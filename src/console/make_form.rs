@@ -5,7 +5,8 @@ use std::fs;
 use laravel::console::{Console, command};
 use laravel::str::Str as _;
 
-/// The form file the command fills in, with `DummyForm` for the form's name.
+/// The form file the command fills in, with `DummyForm` for the form's name and `dummy_form` for
+/// its key.
 const STUB: &str = include_str!("../../stubs/form.rs");
 
 /// Create a new Inertia form.
@@ -31,7 +32,7 @@ pub async fn make_form(
         return Ok(1);
     }
 
-    super::write(&path, &STUB.replace("DummyForm", &form))?;
+    super::write(&path, &STUB.replace("DummyForm", &form).replace("dummy_form", &module))?;
     declare(&module)?;
     console.info(format!("Form [{path}] created successfully."));
 

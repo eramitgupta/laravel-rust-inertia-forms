@@ -49,7 +49,7 @@ fn request(recorded: &Value, token: &str) -> Value {
             let value = match value.as_str() {
                 Some("<token>") => token.into(),
                 Some("<token of a type that is not a form>") => {
-                    laravel::crypt::encrypt_string("alloc::string::String").unwrap().into()
+                    laravel::crypt::encrypt_string("not-a-registered-form").unwrap().into()
                 }
                 Some("<ContactForm token>") => ContactForm::make().token().unwrap().into(),
                 Some("256 x") => "x".repeat(256).into(),

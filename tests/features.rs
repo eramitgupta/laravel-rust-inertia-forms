@@ -5,6 +5,7 @@ mod common;
 
 mod features {
     mod blocks;
+    mod form_keys;
     mod form_serialization;
     mod icons;
     mod key_value;

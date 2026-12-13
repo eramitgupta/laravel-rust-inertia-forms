@@ -110,6 +110,10 @@ impl Combobox {
     /// callback receives the search text and returns options in any form [`IntoOptions`]
     /// accepts, or a `Result` of them. It also makes the select searchable.
     ///
+    /// The search endpoint builds the form again from its token, so give the form a
+    /// [`KEY`](crate::Form::KEY) and register it with
+    /// [`InertiaFormsServiceProvider::form`](crate::InertiaFormsServiceProvider::form).
+    ///
     /// ```
     /// use erag_inertia_forms::SelectOption;
     /// use erag_inertia_forms::fields::Select;

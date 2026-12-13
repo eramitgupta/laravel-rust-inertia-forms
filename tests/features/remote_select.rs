@@ -1,7 +1,5 @@
 //! Remote selects: what they render, the search endpoint, and validation against real records.
 
-use std::any::type_name;
-
 use erag_inertia_forms::SelectOption;
 use erag_inertia_forms::fields::Select;
 use erag_inertia_forms::prelude::*;
@@ -29,10 +27,7 @@ async fn the_search_endpoint_and_only_the_selected_option_render(_app: Applicati
     assert_eq!(field["searchable"], true);
     assert_eq!(field["search"]["url"], "http://localhost/_inertia-forms/search");
     assert_eq!(field["search"]["field"], "author_id");
-    assert_eq!(
-        laravel::crypt::decrypt_string(token).unwrap(),
-        type_name::<AuthorForm>()
-    );
+    assert_eq!(laravel::crypt::decrypt_string(token).unwrap(), AuthorForm::KEY);
     assert_eq!(field["options"], json!([morgan()]));
 
     let unbound = AuthorForm::make().to_props(&request()).await.unwrap();
@@ -70,15 +65,19 @@ async fn the_search_endpoint_returns_matching_options(app: Application) {
 }
 
 #[laravel::test(app = common::create)]
-async fn bad_tokens_other_types_unknown_fields_and_forbidden_forms_are_rejected(app: Application) {
+async fn bad_tokens_unknown_keys_unknown_fields_and_forbidden_forms_are_rejected(app: Application) {
     let token = AuthorForm::make().token().unwrap();
-    let other = laravel::crypt::encrypt_string(type_name::<String>()).unwrap();
+    let other = laravel::crypt::encrypt_string("not-a-registered-form").unwrap();
+    let type_name = laravel::crypt::encrypt_string(std::any::type_name::<AuthorForm>()).unwrap();
     let search = |input: Value| app.post(SEARCH).json(input);
 
     search(json!({"form": "tampered", "field": "author_id"}))
         .await
         .assert_not_found();
     search(json!({"form": other, "field": "author_id"}))
+        .await
+        .assert_not_found();
+    search(json!({"form": type_name, "field": "author_id"}))
         .await
         .assert_not_found();
     search(json!({"form": token, "field": "missing"}))
