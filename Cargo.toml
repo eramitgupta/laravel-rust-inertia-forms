@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-inertia-forms"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2024"
 rust-version = "1.99"
 authors = ["Er Amit Gupta <info.eramitgupta@gmail.com>"]
@@ -27,12 +27,12 @@ include = [
 name = "erag_inertia_forms"
 
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
+laravel-rust = { version = "0.4", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 
 [dev-dependencies]
-laravel-rust = { version = "0.3", default-features = false, features = ["inertia"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["inertia"] }
 
 [lints.rust]
 unsafe_code = "forbid"

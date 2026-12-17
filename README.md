@@ -4,7 +4,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/eramitgupta/laravel-rust-inertia-forms/ci.yml?branch=main&label=CI)](https://github.com/eramitgupta/laravel-rust-inertia-forms/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](https://github.com/eramitgupta/laravel-rust-inertia-forms/blob/main/LICENSE.md)
-[![Laravel for Rust](https://img.shields.io/badge/Laravel%20for%20Rust-0.3-f9322c)](https://laravel.com/rust)
+[![Laravel for Rust](https://img.shields.io/badge/Laravel%20for%20Rust-0.4-f9322c)](https://laravel.com/rust)
 
 [![Vue](https://img.shields.io/npm/v/@erag/inertia-forms-vue?label=Vue&color=42b883)](https://www.npmjs.com/package/@erag/inertia-forms-vue)
 [![React](https://img.shields.io/npm/v/@erag/inertia-forms-react?label=React&color=61dafb)](https://www.npmjs.com/package/@erag/inertia-forms-react)

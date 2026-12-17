@@ -20,9 +20,11 @@ struct Integer;
 impl ValidationRule for Integer {
     async fn validate(&self, field: &Input<'_>) -> Result<(), RuleError> {
         let whole = match field.value {
-            Some(InputValue::Number(number)) => number.as_i64().is_some(),
-            Some(InputValue::String(text)) => text.parse::<i64>().is_ok(),
-            _ => false,
+            Some(value) => match value.as_number() {
+                Some(number) => number.as_i64().is_some(),
+                None => value.as_str().is_some_and(|text| text.parse::<i64>().is_ok()),
+            },
+            None => false,
         };
         if whole {
             Ok(())
@@ -37,8 +39,8 @@ struct Size(usize);
 
 impl ValidationRule for Size {
     async fn validate(&self, field: &Input<'_>) -> Result<(), RuleError> {
-        match field.value {
-            Some(InputValue::String(text)) if text.chars().count() != self.0 => Err(field.reject(
+        match field.value.and_then(InputValue::as_str) {
+            Some(text) if text.chars().count() != self.0 => Err(field.reject(
                 Message::new("The :attribute field must be :size characters.").with("size", self.0.to_string()),
             )),
             _ => Ok(()),

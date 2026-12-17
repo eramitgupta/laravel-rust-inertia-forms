@@ -42,9 +42,15 @@ impl ValidationRule for IsArray {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
         let valid = match field.value {
             None => true,
-            Some(InputValue::Array(items)) => (0..items.len()).all(|index| self.allows(&index.to_string())),
-            Some(InputValue::Object(map)) => map.keys().all(|key| self.allows(key)),
-            Some(_) => false,
+            Some(value) => {
+                if let Some(items) = value.as_array() {
+                    (0..items.len()).all(|index| self.allows(&index.to_string()))
+                } else if let Some(map) = value.as_object() {
+                    map.keys().all(|key| self.allows(key))
+                } else {
+                    false
+                }
+            }
         };
         if valid { Ok(()) } else { Err(field.reject(ARRAY)) }
     }
@@ -70,10 +76,17 @@ pub(crate) struct Numeric;
 
 impl ValidationRule for Numeric {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
-        match field.value {
-            None | Some(InputValue::Number(_)) => Ok(()),
-            Some(InputValue::String(text)) if crate::data::numeric(&Value::String(text.clone())).is_some() => Ok(()),
-            Some(_) => Err(field.reject("The :attribute field must be a number.")),
+        let valid = match field.value {
+            None => true,
+            Some(value) if value.is_number() => true,
+            Some(value) => value
+                .as_str()
+                .is_some_and(|text| crate::data::numeric(&Value::String(text.to_owned())).is_some()),
+        };
+        if valid {
+            Ok(())
+        } else {
+            Err(field.reject("The :attribute field must be a number."))
         }
     }
 }
@@ -84,10 +97,15 @@ pub(crate) struct Boolean;
 impl ValidationRule for Boolean {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
         let valid = match field.value {
-            None | Some(InputValue::Bool(_)) => true,
-            Some(InputValue::Number(number)) => matches!(number.as_i64(), Some(0 | 1)),
-            Some(InputValue::String(text)) => matches!(text.as_str(), "0" | "1"),
-            Some(_) => false,
+            None => true,
+            Some(value) if value.is_bool() => true,
+            Some(value) => {
+                if let Some(number) = value.as_number() {
+                    matches!(number.as_i64(), Some(0 | 1))
+                } else {
+                    matches!(value.as_str(), Some("0" | "1"))
+                }
+            }
         };
         if valid {
             Ok(())
@@ -523,30 +541,39 @@ fn is_web_address(url: &str) -> bool {
 /// A scalar as text: a string as it is, a number as written, and `true` as `1`. Lists, maps,
 /// files, `false` and null have none.
 fn text(value: &InputValue) -> Option<String> {
-    match value {
-        InputValue::String(text) => Some(text.clone()),
-        InputValue::Number(number) => Some(number.as_str().to_owned()),
-        InputValue::Bool(true) => Some("1".to_owned()),
-        _ => None,
+    if let Some(text) = value.as_str() {
+        Some(text.to_owned())
+    } else if let Some(number) = value.as_number() {
+        Some(number.as_str().to_owned())
+    } else if value.as_bool() == Some(true) {
+        Some("1".to_owned())
+    } else {
+        None
     }
 }
 
 fn is_blank(value: &InputValue) -> bool {
-    match value {
-        InputValue::Null | InputValue::Bool(false) => true,
-        InputValue::String(text) => text.is_empty(),
-        InputValue::Array(items) => items.is_empty(),
-        InputValue::Object(map) => map.is_empty(),
-        _ => false,
+    if value.is_null() || value.as_bool() == Some(false) {
+        true
+    } else if let Some(text) = value.as_str() {
+        text.is_empty()
+    } else if let Some(items) = value.as_array() {
+        items.is_empty()
+    } else if let Some(map) = value.as_object() {
+        map.is_empty()
+    } else {
+        false
     }
 }
 
 /// The entries of a list, or the values of a map, as a form sends `rows[0][key]`.
 fn entries(value: &InputValue) -> Vec<&InputValue> {
-    match value {
-        InputValue::Array(items) => items.iter().collect(),
-        InputValue::Object(map) => map.values().collect(),
-        _ => Vec::new(),
+    if let Some(items) = value.as_array() {
+        items.iter().collect()
+    } else if let Some(map) = value.as_object() {
+        map.values().collect()
+    } else {
+        Vec::new()
     }
 }
 
@@ -582,43 +609,59 @@ fn matching<'a>(input: &'a InputObject, pattern: &str) -> Vec<(String, &'a Input
 /// The entries of a list or map that `segment` names: all of them for `*`, or the one at that
 /// key or position.
 fn children<'a>(value: &'a InputValue, segment: &str) -> Vec<(String, &'a InputValue)> {
-    match (value, segment) {
-        (InputValue::Array(items), "*") => items
-            .iter()
-            .enumerate()
-            .map(|(index, item)| (index.to_string(), item))
-            .collect(),
-        (InputValue::Object(map), "*") => map.iter().map(|(key, item)| (key.clone(), item)).collect(),
-        (InputValue::Array(items), key) => key
-            .parse::<usize>()
-            .ok()
-            .and_then(|index| items.get(index))
-            .map(|item| (key.to_owned(), item))
-            .into_iter()
-            .collect(),
-        (InputValue::Object(map), key) => map.get(key).map(|item| (key.to_owned(), item)).into_iter().collect(),
-        _ => Vec::new(),
+    if let Some(items) = value.as_array() {
+        if segment == "*" {
+            items
+                .iter()
+                .enumerate()
+                .map(|(index, item)| (index.to_string(), item))
+                .collect()
+        } else {
+            segment
+                .parse::<usize>()
+                .ok()
+                .and_then(|index| items.get(index))
+                .map(|item| (segment.to_owned(), item))
+                .into_iter()
+                .collect()
+        }
+    } else if let Some(map) = value.as_object() {
+        if segment == "*" {
+            map.iter().map(|(key, item)| (key.clone(), item)).collect()
+        } else {
+            map.get(segment)
+                .map(|item| (segment.to_owned(), item))
+                .into_iter()
+                .collect()
+        }
+    } else {
+        Vec::new()
     }
 }
 
 /// Whether a value counts as filled in: not missing, null, blank text or an empty list.
 fn filled(value: &InputValue) -> bool {
-    match value {
-        InputValue::Null => false,
-        InputValue::String(text) => !text.trim().is_empty(),
-        InputValue::Array(items) => !items.is_empty(),
-        InputValue::Object(map) => !map.is_empty(),
-        _ => true,
+    if value.is_null() {
+        false
+    } else if let Some(text) = value.as_str() {
+        !text.trim().is_empty()
+    } else if let Some(items) = value.as_array() {
+        !items.is_empty()
+    } else if let Some(map) = value.as_object() {
+        !map.is_empty()
+    } else {
+        true
     }
 }
 
 /// A string, number or boolean as JSON.
 fn scalar(value: &InputValue) -> Option<Value> {
-    match value {
-        InputValue::String(text) => Some(Value::String(text.clone())),
-        InputValue::Number(number) => serde_json::from_str(number.as_str()).ok(),
-        InputValue::Bool(value) => Some(Value::Bool(*value)),
-        _ => None,
+    if let Some(text) = value.as_str() {
+        Some(Value::String(text.to_owned()))
+    } else if let Some(number) = value.as_number() {
+        serde_json::from_str(number.as_str()).ok()
+    } else {
+        value.as_bool().map(Value::Bool)
     }
 }
 
