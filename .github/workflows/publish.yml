@@ -1,9 +1,10 @@
 name: Publish
 
+# Publish only when a release is published on GitHub. Pushing a branch or a
+# tag runs CI only, never a publish.
 on:
-  push:
-    tags:
-      - "v*"
+  release:
+    types: [published]
 
 permissions:
   contents: read
