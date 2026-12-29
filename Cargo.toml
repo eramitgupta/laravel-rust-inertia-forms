@@ -27,12 +27,12 @@ include = [
 name = "erag_inertia_forms"
 
 [dependencies]
-laravel-rust = { version = "0.4", default-features = false }
+laravel-rust = { version = "0.7", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 
 [dev-dependencies]
-laravel-rust = { version = "0.4", default-features = false, features = ["inertia"] }
+laravel-rust = { version = "0.7", default-features = false, features = ["inertia"] }
 
 [lints.rust]
 unsafe_code = "forbid"

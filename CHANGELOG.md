@@ -4,6 +4,15 @@ All notable changes to `laravel-rust-inertia-forms` will be documented in this f
 
 ## Unreleased
 
+### Changed
+
+- **Breaking:** requires Laravel for Rust 0.7 (`laravel-rust` 0.7). Applications still on `laravel-rust` 0.4 keep using 0.0.2. The forms, fields, validation, configuration and frontend contract are unchanged: none of the breaking changes in 0.5, 0.6 and 0.7 touch the APIs the package uses.
+- The per-minute limits on remote search and wizard step validation count guests on the same IPv6 `/64` network together, as Laravel for Rust does since 0.5. IPv4 limits still apply per address.
+
+### Upgrading
+
+1. Upgrade your application to `laravel-rust` 0.7 first, with the [Laravel for Rust upgrade guide](https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md). Your forms need no changes.
+
 ## 0.0.2 - 2026-12-17
 
 ### Changed
