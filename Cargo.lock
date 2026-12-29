@@ -1909,7 +1909,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-inertia-forms"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "laravel-rust",
  "serde",

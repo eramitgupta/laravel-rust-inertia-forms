@@ -4,6 +4,8 @@ All notable changes to `laravel-rust-inertia-forms` will be documented in this f
 
 ## Unreleased
 
+## 0.0.3 - 2026-12-29
+
 ### Changed
 
 - **Breaking:** requires Laravel for Rust 0.7 (`laravel-rust` 0.7). Applications still on `laravel-rust` 0.4 keep using 0.0.2. The forms, fields, validation, configuration and frontend contract are unchanged: none of the breaking changes in 0.5, 0.6 and 0.7 touch the APIs the package uses.
@@ -11,7 +13,8 @@ All notable changes to `laravel-rust-inertia-forms` will be documented in this f
 
 ### Upgrading
 
-1. Upgrade your application to `laravel-rust` 0.7 first, with the [Laravel for Rust upgrade guide](https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md). Your forms need no changes.
+1. Upgrade your application to `laravel-rust` 0.7 first, with the [Laravel for Rust upgrade guide](https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md).
+2. Change the package's version in `Cargo.toml` to `"0.0.3"`, or run `cargo add laravel-rust-inertia-forms@0.0.3`. Cargo never moves a `"0.0.2"` requirement to 0.0.3 by itself. Your forms need no changes.
 
 ## 0.0.2 - 2026-12-17
 
